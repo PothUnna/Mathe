@@ -13,7 +13,7 @@ const STRUKTUR = {
     {
       ordner: "klasse-6",
       titel: "Klasse 6",
-      text: "Brüche verstehen und anwenden",
+      text: "Brüche und Dezimalzahlen",
       kinder: [
         {
           ordner: "brueche",
@@ -48,6 +48,18 @@ const STRUKTUR = {
             {
               ordner: "zahlenstrahl",
               titel: "Brüche auf dem Zahlenstrahl",
+              text: "Erklärung, Beispiele und Übungen"
+            }
+          ]
+        },
+        {
+          ordner: "dezimalzahlen",
+          titel: "Brüche in Dezimalschreibweise",
+          text: "Dezimalzahlen verstehen und umwandeln",
+          kinder: [
+            {
+              ordner: "dezimalschreibweise",
+              titel: "Dezimalschreibweise",
               text: "Erklärung, Beispiele und Übungen"
             }
           ]

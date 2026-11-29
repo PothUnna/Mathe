@@ -78,7 +78,7 @@ function bruch(z, n) {
 
 function zahlFeld(name) {
   return el("input", {
-    type: "text", inputmode: "numeric", maxlength: "4", autocomplete: "off", "aria-label": name
+    type: "text", inputmode: "numeric", maxlength: "6", autocomplete: "off", "aria-label": name
   });
 }
 
@@ -103,6 +103,28 @@ function bruchEingabe(fest = {}) {
     },
     setzen(z, n) { zaehler.setzen(z); nenner.setzen(n); }
   };
+}
+
+/* ---------- Dezimalzahlen ----------
+   Eine Dezimalzahl wird als { z, k } gespeichert: Wert z / 10^k, z. B. 2,05 = { z: 205, k: 2 }. */
+function dezimalText(z, k) {
+  const t = String(Math.abs(z)).padStart(k + 1, "0");
+  const ganz = t.slice(0, t.length - k), rest = t.slice(t.length - k);
+  return (z < 0 ? "−" : "") + ganz + (k ? "," + rest : "");
+}
+
+// "0,75", "0.75", "3" oder ",5" → { z, n } als Bruch, sonst null
+function dezimalLesen(text) {
+  const t = text.trim().replace(/\s/g, "").replace(".", ",");
+  const m = /^(\d*)(?:,(\d+))?$/.exec(t);
+  if (!m || (m[1] === "" && !m[2])) return null;
+  const nach = m[2] || "";
+  return { z: Number((m[1] || "0") + nach), n: 10 ** nach.length };
+}
+
+// Textfeld für Dezimalzahlen. Die Zifferntastatur mit Komma genügt.
+function dezimalFeld(name) {
+  return el("input", { type: "text", inputmode: "decimal", maxlength: "8", autocomplete: "off", class: "dezimal-feld", "aria-label": name });
 }
 
 /* Knöpfe, von denen genau einer gewählt ist. optionen: [{ wert, text, name }]
@@ -487,21 +509,32 @@ function antippbar(fig) {
 
 /* Zahlenstrahl von 0 bis max, jede Einheit in n Abschnitte geteilt.
    Stellen werden in Abschnitten ab 0 gezählt.
+   Anderes Ende: abschnitte = Anzahl aller Abschnitte, marken = [{ stelle, text }] als Beschriftung
+   (text "1/2" wird als Bruch gesetzt). data-null und data-eins am Bild geben die Lage von 0 und 1 an.
    pfeile: [{ stelle, text }]   antippbar: Ein Strich kann gewählt werden.
    wert() liefert die gewählte Stelle oder null. */
-function zahlenstrahl({ max, n, pfeile = [], antippbar = false }) {
-  const anzahl = max * n, schritt = 620 / anzahl;
+function zahlenstrahl({ max, n, pfeile = [], antippbar = false, abschnitte, marken }) {
+  const anzahl = abschnitte || max * n, schritt = 620 / anzahl;
   const x = (i) => 30 + i * schritt;
   const pfeil = (i, text, klasse) => svg("g", { class: "pfeil " + klasse },
     svg("path", { d: `M${x(i)} 24 V54 M${x(i) - 6} 45 L${x(i)} 56 L${x(i) + 6} 45` }),
     svg("text", { x: x(i), y: 18 }, text));
-  const bild = svg("svg", { viewBox: "0 0 700 115", role: antippbar ? "radiogroup" : "img",
-    "aria-label": `Zahlenstrahl von 0 bis ${max}, jede Einheit in ${n} Abschnitte geteilt` });
+  marken = marken || Array.from({ length: anzahl / n + 1 }, (_, i) => ({ stelle: i * n, text: String(i) }));
+  const ende = marken[marken.length - 1].text;
+  const mitBruch = marken.some((m) => m.text.includes("/"));
+  const bild = svg("svg", { viewBox: `0 0 700 ${mitBruch ? 132 : 115}`, role: antippbar ? "radiogroup" : "img",
+    "data-null": x(0), "data-eins": x(n),
+    "aria-label": `Zahlenstrahl von 0 bis ${ende}, ${anzahl} Abschnitte` });
   bild.append(svg("path", { class: "achse", d: "M20 70 H686 M676 64 L688 70 L676 76" }));
   for (let i = 0; i <= anzahl; i++) {
-    const ganz = i % n === 0;
-    bild.append(svg("path", { class: ganz ? "strich-ganz" : "strich-teil", d: `M${x(i)} ${ganz ? 56 : 61} V${ganz ? 84 : 79}` }));
-    if (ganz) bild.append(svg("text", { x: x(i), y: 108 }, String(i / n)));
+    const marke = marken.find((m) => m.stelle === i);
+    bild.append(svg("path", { class: marke ? "strich-ganz" : "strich-teil", d: `M${x(i)} ${marke ? 56 : 61} V${marke ? 84 : 79}` }));
+    if (!marke) continue;
+    const [z, nn] = marke.text.split("/");
+    if (nn) {
+      bild.append(svg("text", { x: x(i), y: 104 }, z), svg("path", { class: "bruchstrich", d: `M${x(i) - 11} 110 H${x(i) + 11}` }),
+        svg("text", { x: x(i), y: 128 }, nn));
+    } else bild.append(svg("text", { x: x(i), y: 108 }, marke.text));
   }
   pfeile.forEach((p) => bild.append(pfeil(p.stelle, p.text || "", "")));
 
