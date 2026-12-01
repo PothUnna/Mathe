@@ -191,6 +191,11 @@ const STRUKTUR = {
               ordner: "nullstellen",
               titel: "Nullstellen",
               text: "Mit der Linearfaktorzerlegung"
+            },
+            {
+              ordner: "transformationen",
+              titel: "Transformationen",
+              text: "g(x) = f(x − d) + e und mehr"
             }
           ]
         }

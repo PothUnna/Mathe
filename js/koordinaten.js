@@ -733,12 +733,16 @@ function benannterPunkt(k, x, y, name, oben = true, klasse = "") {
    <div class="ganzrational" data-f="x^3-3x;x^2" data-namen="f(x) = x³ − 3x,g" data-punkte="-1,2,H;1,-2,T,u"
         data-intervall="-2,3" data-max="5"></div>
    Punkte: "x,y,Name" und ",u" für einen Namen unter dem Punkt.
-   data-intervall: die erste Funktion nur auf [a; b] durchgezogen, sonst grau gestrichelt. */
+   data-intervall: die erste Funktion nur auf [a; b] durchgezogen, sonst grau gestrichelt.
+   data-grau: die erste Funktion grau gestrichelt (z. B. f vor einer Transformation). */
 document.querySelectorAll(".ganzrational[data-f]").forEach((ort) => {
   const k = koordinatensystem(Number(ort.dataset.max || 5), ort.dataset.beschreibung || "Graph einer ganzrationalen Funktion");
   const terme = ort.dataset.f.split(";").map(polyLesen);
+  // data-grau: die erste Funktion (f) grau gestrichelt, die weiteren farbig
+  const grau = "grau" in ort.dataset;
   terme.forEach((p, i) => {
-    if (i === 0 && ort.dataset.intervall) {
+    if (grau) k.kurve((x) => polyWert(p, x), i === 0 ? "normal" : `g${i}`);
+    else if (i === 0 && ort.dataset.intervall) {
       const [a, b] = ort.dataset.intervall.split(",").map(Number);
       k.kurve((x) => polyWert(p, x), "normal");
       k.kurve((x) => (x >= a - 1e-9 && x <= b + 1e-9 ? polyWert(p, x) : NaN), "g1");
@@ -750,5 +754,8 @@ document.querySelectorAll(".ganzrational[data-f]").forEach((ort) => {
     benannterPunkt(k, Number(x), Number(y), name || "", u !== "u");
   });
   ort.append(k.bild);
-  if (ort.dataset.namen) ort.append(el("p", { class: "legende" }, ...ort.dataset.namen.split(";").map((t, i) => el("span", { class: `g${i + 1}` }, "— ", t))));
+  if (ort.dataset.namen) {
+    ort.append(el("p", { class: "legende" }, ...ort.dataset.namen.split(";").map((t, i) =>
+      (grau && i === 0 ? el("span", { class: "grau" }, "- - ", t) : el("span", { class: `g${grau ? i : i + 1}` }, "— ", t)))));
+  }
 });

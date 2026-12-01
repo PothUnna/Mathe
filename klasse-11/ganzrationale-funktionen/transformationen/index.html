@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Transformationen ganzrationaler Funktionen – Klasse 11</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../../../css/style.css">
+  <script src="../../../js/struktur.js" defer></script>
+  <script src="../../../js/script.js" defer></script>
+  <script src="../../../js/koordinaten.js" defer></script>
+  <script src="uebungen.js" defer></script>
+</head>
+<body data-pfad="klasse-11/ganzrationale-funktionen/transformationen">
+  <nav id="pfad" aria-label="Pfad"></nav>
+  <main>
+    <h1>Transformationen ganzrationaler Funktionen</h1>
+    <p class="einleitung">Hier lernst du, wie man einen verschobenen, gestreckten oder gespiegelten Graphen mit Hilfe der Ausgangsfunktion f beschreibt und was dabei mit Extrempunkten, Nullstellen, Randverhalten und Symmetrie passiert.</p>
+    <div class="inhalt-links">
+      <a class="knopf" href="#erklaerung">Erklärung</a>
+      <a class="knopf" href="#beispiele">Beispiele</a>
+      <a class="knopf" href="#uebungen">Übungen</a>
+    </div>
+
+    <section id="erklaerung">
+      <h2>Die Idee: g mit f beschreiben</h2>
+      <div class="karte mit-graph">
+        <div>
+          <p>Gegeben ist <span class="term">f(x) = x<sup>3</sup> − 3x</span> mit <span class="nowrap">H(−1 | 2)</span> und <span class="nowrap">T(1 | −2)</span>. Der Graph von g entsteht, wenn man den Graphen von f um 2 nach rechts und um 1 nach oben verschiebt.</p>
+          <p>Das kannst du sofort mit f aufschreiben:</p>
+          <p class="gleichung term-gross"><span class="term">g(x) = f(x − 2) + 1</span></p>
+          <p>Diese Schreibweise ist schon ein vollständiger Funktionsterm. Wie bei der Scheitelpunktform heißt die Verschiebung nach rechts <strong>d</strong> und die nach oben <strong>e</strong>: g(x) = f(x − d) + e.</p>
+        </div>
+        <div class="ganzrational" data-grau data-f="x^3-3x;(x-2)^3-3(x-2)+1" data-namen="f(x) = x³ − 3x;g(x) = f(x − 2) + 1" data-punkte="-1,2,H;1,-2,T,u;1,3,H';3,-1,T',u" data-beschreibung="Graph von f gestrichelt und der um 2 nach rechts und 1 nach oben verschobene Graph von g"></div>
+      </div>
+      <div class="karte">
+        <h3>Und wenn man den Term in x braucht?</h3>
+        <p>Dann setzt du in den Term von f statt x überall <strong>(x − 2)</strong> ein und addierst 1:</p>
+        <p class="gleichung"><span class="term">g(x) = (x − 2)<sup>3</sup> − 3(x − 2) + 1</span></p>
+        <p>Ausmultiplizieren musst du nicht. Auch so kannst du g(x) für jedes x ausrechnen, zum Beispiel g(3) = 1<sup>3</sup> − 3 · 1 + 1 = −1.</p>
+      </div>
+      <div class="karte">
+        <p><strong>Hinweis:</strong> Auf der Seite „Transformationen“ im Kapitel Funktionen heißen die Verschiebungen c und d. Gemeint ist dasselbe: In der Klammer steht die Verschiebung nach rechts, hinten die nach oben.</p>
+      </div>
+
+      <h2>1. Verschiebung in y-Richtung: f(x) + e</h2>
+      <div class="karte mit-graph">
+        <div>
+          <p><span class="term">g(x) = f(x) + e</span>: Zu jedem Funktionswert wird e addiert. Der Graph wird um <strong>e nach oben</strong> verschoben, bei negativem e nach unten.</p>
+          <p>Ein Punkt <span class="nowrap">(x | y)</span> wandert nach <strong><span class="nowrap">(x | y + e)</span></strong>.</p>
+          <p>Beispiel: g(x) = f(x) + 2. Aus <span class="nowrap">H(−1 | 2)</span> wird <span class="nowrap">(−1 | 4)</span>.</p>
+        </div>
+        <div class="ganzrational" data-grau data-f="x^3-3x;x^3-3x+2" data-namen="f(x) = x³ − 3x;g(x) = f(x) + 2" data-punkte="-1,2,H;-1,4,H'" data-beschreibung="Graph von f und der um 2 nach oben verschobene Graph"></div>
+      </div>
+      <h2>2. Verschiebung in x-Richtung: f(x − d)</h2>
+      <div class="karte mit-graph">
+        <div>
+          <p><span class="term">g(x) = f(x − d)</span>: Der Graph wird um <strong>d nach rechts</strong> verschoben. Bei f(x + 3) also um 3 nach <strong>links</strong>.</p>
+          <p>Ein Punkt <span class="nowrap">(x | y)</span> wandert nach <strong><span class="nowrap">(x + d | y)</span></strong>.</p>
+          <p>Beispiel: g(x) = f(x − 2). Aus <span class="nowrap">H(−1 | 2)</span> wird <span class="nowrap">(1 | 2)</span>.</p>
+        </div>
+        <div class="ganzrational" data-grau data-f="x^3-3x;(x-2)^3-3(x-2)" data-namen="f(x) = x³ − 3x;g(x) = f(x − 2)" data-punkte="-1,2,H;1,2,H'" data-beschreibung="Graph von f und der um 2 nach rechts verschobene Graph"></div>
+      </div>
+      <h2>3. Streckung in y-Richtung: a · f(x)</h2>
+      <div class="karte mit-graph">
+        <div>
+          <p><span class="term">g(x) = a · f(x)</span>: Jeder Funktionswert wird mit a multipliziert. Ein Punkt <span class="nowrap">(x | y)</span> wandert nach <strong><span class="nowrap">(x | a · y)</span></strong>.</p>
+          <ul>
+            <li>a &gt; 1: gestreckt, 0 &lt; a &lt; 1: gestaucht</li>
+            <li>a = −1: an der <strong>x-Achse gespiegelt</strong>. Aus einem Hochpunkt wird ein Tiefpunkt.</li>
+          </ul>
+          <p>Beispiel: Bei 2 · f(x) wird aus <span class="nowrap">H(−1 | 2)</span> der Punkt <span class="nowrap">(−1 | 4)</span>, bei −f(x) der Tiefpunkt <span class="nowrap">(−1 | −2)</span>.</p>
+        </div>
+        <div class="ganzrational" data-grau data-f="x^3-3x;2(x^3-3x);-(x^3-3x)" data-namen="f(x) = x³ − 3x;2 · f(x);−f(x)" data-beschreibung="Graph von f, in y-Richtung gestreckt und an der x-Achse gespiegelt"></div>
+      </div>
+      <h2>4. Streckung in x-Richtung: f(b · x)</h2>
+      <div class="karte mit-graph">
+        <div>
+          <p><span class="term">g(x) = f(b · x)</span>: Hier ist f(x) = x<sup>3</sup> − 3x<sup>2</sup> mit <span class="nowrap">H(0 | 0)</span> und <span class="nowrap">T(2 | −4)</span>.</p>
+          <p>Ein Punkt <span class="nowrap">(x | y)</span> wandert nach <strong><span class="nowrap">(x : b | y)</span></strong>. Die x-Koordinaten werden also durch b <strong>geteilt</strong>.</p>
+          <ul>
+            <li>b = 2: Der Graph wird in x-Richtung auf die Hälfte gestaucht. Aus <span class="nowrap">T(2 | −4)</span> wird <span class="nowrap">(1 | −4)</span>.</li>
+            <li>0 &lt; b &lt; 1: Der Graph wird in x-Richtung gestreckt.</li>
+            <li>b = −1: an der <strong>y-Achse gespiegelt</strong>. Aus <span class="nowrap">T(2 | −4)</span> wird <span class="nowrap">(−2 | −4)</span>.</li>
+          </ul>
+        </div>
+        <div class="ganzrational" data-grau data-f="x^3-3x^2;(2x)^3-3(2x)^2;(-x)^3-3(-x)^2" data-namen="f(x) = x³ − 3x²;f(2x);f(−x)" data-punkte="2,-4,T,u;1,-4,,u;-2,-4,,u" data-beschreibung="Graph von f, in x-Richtung gestaucht und an der y-Achse gespiegelt"></div>
+      </div>
+      <h2>Mehrere Transformationen</h2>
+      <div class="karte">
+        <p>Die Transformationen lassen sich kombinieren, zum Beispiel <span class="term">g(x) = −f(x + 1) + 3</span>: an der x-Achse spiegeln, 1 nach links und 3 nach oben. Mit a, d und e:</p>
+        <p class="gleichung term-gross"><span class="term">g(x) = a · f(x − d) + e</span></p>
+        <p>Ein Punkt <span class="nowrap">(x | y)</span> wandert dann nach <span class="nowrap">(x + d | a · y + e)</span>.</p>
+      </div>
+
+      <h2>Was passiert mit den Eigenschaften?</h2>
+      <div class="karte mit-graph">
+        <div>
+          <p>Beispiel: <span class="term">f(x) = x<sup>4</sup> − 2x<sup>2</sup> + 1</span> und <span class="term">g(x) = f(x − 2)</span></p>
+          <ul>
+            <li><strong>Extrempunkte</strong> wandern mit: aus <span class="nowrap">T(−1 | 0)</span>, <span class="nowrap">H(0 | 1)</span>, <span class="nowrap">T(1 | 0)</span> werden <span class="nowrap">(1 | 0)</span>, <span class="nowrap">(2 | 1)</span>, <span class="nowrap">(3 | 0)</span>.</li>
+            <li><strong>Nullstellen</strong> wandern nur bei einer Verschiebung nach rechts oder links einfach mit, hier von −1 und 1 nach 1 und 3. Bei + e ändern sie sich ganz.</li>
+            <li><strong>Randverhalten</strong>: Verschieben ändert nichts. Ein negatives a dreht es um.</li>
+            <li><strong>Symmetrie</strong>: f ist achsensymmetrisch zur y-Achse. g ist nur noch symmetrisch zur Geraden x = 2, also keine Standardsymmetrie mehr. Genauso wird aus Punktsymmetrie zum Ursprung bei g(x) = f(x − d) + e Punktsymmetrie zum Punkt <span class="nowrap">(d | e)</span>.</li>
+          </ul>
+        </div>
+        <div class="ganzrational" data-grau data-f="x^4-2x^2+1;(x-2)^4-2(x-2)^2+1" data-namen="f(x) = x⁴ − 2x² + 1;g(x) = f(x − 2)" data-beschreibung="Achsensymmetrischer Graph von f und der um 2 nach rechts verschobene Graph von g"></div>
+      </div>
+      <div class="karte merke abstand">
+        <h3>Merke</h3>
+        <ul>
+          <li>Eine Transformation schreibst du zuerst einfach mit f auf, zum Beispiel g(x) = f(x − 2) + 1. Das ist bereits ein Funktionsterm.</li>
+          <li><strong>f(x) + e</strong>: um e nach oben. Punkt <span class="nowrap">(x | y)</span> → <span class="nowrap">(x | y + e)</span></li>
+          <li><strong>f(x − d)</strong>: um d nach rechts. Punkt <span class="nowrap">(x | y)</span> → <span class="nowrap">(x + d | y)</span></li>
+          <li><strong>a · f(x)</strong>: Streckung in y-Richtung, a = −1 spiegelt an der x-Achse. Punkt <span class="nowrap">(x | y)</span> → <span class="nowrap">(x | a · y)</span></li>
+          <li><strong>f(b · x)</strong>: Streckung in x-Richtung, b = −1 spiegelt an der y-Achse. Punkt <span class="nowrap">(x | y)</span> → <span class="nowrap">(x : b | y)</span></li>
+          <li>Den Term in x erhältst du durch Einsetzen, zum Beispiel (x − 2) oder (2x) für x. Ausmultiplizieren ist nicht nötig.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="beispiele">
+      <h2>Beispiele</h2>
+      <div class="beispiele">
+        <div class="karte">
+          <h3>Beschreibung zu g</h3>
+          <p>Der Graph von f wird an der x-Achse gespiegelt, um 1 nach links und um 3 nach oben verschoben.</p>
+          <p><span class="term">g(x) = −f(x + 1) + 3</span></p>
+        </div>
+        <div class="karte">
+          <h3>Term in x</h3>
+          <p>f(x) = x<sup>4</sup> − 4x und g(x) = 2 · f(x − 1)</p>
+          <p><span class="term">g(x) = 2[(x − 1)<sup>4</sup> − 4(x − 1)]</span></p>
+          <p>Die eckige Klammer ist wichtig: Der Faktor 2 gehört zum ganzen f.</p>
+        </div>
+        <div class="karte">
+          <h3>Streckung in x-Richtung</h3>
+          <p>f(x) = x<sup>3</sup> − 3x hat <span class="nowrap">H(−1 | 2)</span>. Für g(x) = f(2x) + 1:</p>
+          <p>x-Koordinate: −1 : 2 = −0,5. y-Koordinate: 2 + 1 = 3. Hochpunkt von g: <span class="nowrap">(−0,5 | 3)</span>.</p>
+          <p>Term: <span class="term">g(x) = (2x)<sup>3</sup> − 3 · (2x) + 1</span></p>
+        </div>
+        <div class="karte">
+          <h3>Extrempunkt von g</h3>
+          <p>f(x) = x<sup>3</sup> − 3x hat <span class="nowrap">H(−1 | 2)</span> und <span class="nowrap">T(1 | −2)</span>. Für g(x) = 0,5 · f(x + 1) − 1:</p>
+          <p>H wandert nach <span class="nowrap">(−1 − 1 | 0,5 · 2 − 1)</span> = <span class="nowrap">(−2 | 0)</span>, T nach (1 − 1 | 0,5 · (−2) − 1) = <span class="nowrap">(0 | −2)</span>.</p>
+        </div>
+      </div>
+      <h2>Achtung: Typische Fehler</h2>
+      <div class="beispiele">
+        <div class="karte">
+          <h3>Richtung in der Klammer</h3>
+          <p>f(x − 2) ist um 2 nach <strong>rechts</strong> verschoben. Ein Punkt mit x = 1 landet bei x = 3, nicht bei x = −1.</p>
+        </div>
+        <div class="karte">
+          <h3>Innen oder außen?</h3>
+          <p>f(x) + 1 verschiebt nach oben, f(x + 1) verschiebt nach links. Die Zahl in der Klammer wirkt auf x, die Zahl außen auf y.</p>
+        </div>
+        <div class="karte">
+          <h3>Bei f(2x) wird geteilt</h3>
+          <p>Bei g(x) = f(2x) liegt der Graph in x-Richtung enger zusammen. Die x-Koordinaten werden durch 2 geteilt, nicht verdoppelt: Aus <span class="nowrap">T(2 | −4)</span> wird <span class="nowrap">(1 | −4)</span>.</p>
+        </div>
+        <div class="karte">
+          <h3>Klammern beim Einsetzen</h3>
+          <p>Bei f(x) = x<sup>3</sup> − 3x ist f(x − 2) = (x − 2)<sup>3</sup> − 3(x − 2). Ohne Klammern, also x − 2<sup>3</sup> − 3x − 2, ist es falsch.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="uebungen">
+      <h2>Übungen</h2>
+      <p>Nach drei richtigen Lösungen kommst du in die nächste Stufe. Gibt es mehr als zwei Stufen, kannst du sie auch selbst wählen. Transformationen tippst du zum Beispiel so: f(x-2)+1, -2f(x+1) oder f(2x)+1. Terme in x zum Beispiel so: (x-2)^3-3(x-2)+1.</p>
+      <div class="karte">
+        <h3>Übung 1: Transformation am Graphen ablesen</h3>
+        <div id="ablesen"></div>
+      </div>
+      <div class="karte">
+        <h3>Übung 2: Term von g aufstellen</h3>
+        <div id="aufstellen"></div>
+      </div>
+      <div class="karte">
+        <h3>Übung 3: Wohin wandert der Extrempunkt?</h3>
+        <div id="punkt"></div>
+      </div>
+      <div class="karte">
+        <h3>Übung 4: Eigenschaften von g</h3>
+        <div id="eigenschaften"></div>
+      </div>
+    </section>
+    <noscript>
+      <p>Bitte aktiviere JavaScript, damit Navigation und Übungen funktionieren.</p>
+      <p><a href="../../../impressum/index.html">Impressum</a> · <a href="../../../datenschutz/index.html">Datenschutz</a></p>
+    </noscript>
+  </main>
+</body>
+</html>
