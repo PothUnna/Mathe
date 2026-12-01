@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Standardsymmetrie – Klasse 11</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../../../css/style.css">
+  <script src="../../../js/struktur.js" defer></script>
+  <script src="../../../js/script.js" defer></script>
+  <script src="../../../js/koordinaten.js" defer></script>
+  <script src="uebungen.js" defer></script>
+</head>
+<body data-pfad="klasse-11/ganzrationale-funktionen/symmetrie">
+  <nav id="pfad" aria-label="Pfad"></nav>
+  <main>
+    <h1>Standardsymmetrie</h1>
+    <p class="einleitung">Hier lernst du, wie man am Funktionsterm erkennt, ob der Graph achsensymmetrisch zur y-Achse oder punktsymmetrisch zum Ursprung ist.</p>
+    <div class="inhalt-links">
+      <a class="knopf" href="#erklaerung">Erklärung</a>
+      <a class="knopf" href="#beispiele">Beispiele</a>
+      <a class="knopf" href="#uebungen">Übungen</a>
+    </div>
+
+    <section id="erklaerung">
+      <h2>Achsensymmetrie zur y-Achse</h2>
+      <div class="karte mit-graph">
+        <div>
+          <p>Der Graph von <span class="term">f(x) = 0,25x<sup>4</sup> − 1,5x<sup>2</sup> + 1</span> lässt sich an der y-Achse spiegeln, ohne dass er sich ändert. Zu jedem Punkt <span class="nowrap">(x | y)</span> gehört der Punkt <span class="nowrap">(−x | y)</span>.</p>
+          <p>Als Gleichung: <strong>f(−x) = f(x)</strong> für alle x.</p>
+          <p>Bei ganzrationalen Funktionen ist das genau dann so, wenn im Term <strong>nur gerade Exponenten</strong> vorkommen. Eine Zahl ohne x zählt dabei als gerade, denn 1 = x<sup>0</sup>.</p>
+        </div>
+        <div class="ganzrational" data-f="0,25x^4-1,5x^2+1" data-punkte="2,-1,P,u;-2,-1,P',u" data-beschreibung="Achsensymmetrischer Graph mit den Punkten P(2 | −1) und P'(−2 | −1)"></div>
+      </div>
+      <h2>Punktsymmetrie zum Ursprung</h2>
+      <div class="karte mit-graph">
+        <div>
+          <p>Der Graph von <span class="term">f(x) = 0,5x<sup>3</sup> − 2x</span> geht in sich über, wenn man ihn um 180° um den Ursprung dreht. Zu jedem Punkt <span class="nowrap">(x | y)</span> gehört der Punkt <span class="nowrap">(−x | −y)</span>.</p>
+          <p>Als Gleichung: <strong>f(−x) = −f(x)</strong> für alle x.</p>
+          <p>Bei ganzrationalen Funktionen ist das genau dann so, wenn im Term <strong>nur ungerade Exponenten</strong> vorkommen. Dann geht der Graph immer durch den Ursprung.</p>
+        </div>
+        <div class="ganzrational" data-f="0,5x^3-2x" data-punkte="1,-1.5,P,u;-1,1.5,P'" data-beschreibung="Punktsymmetrischer Graph"></div>
+      </div>
+      <h2>Keine Standardsymmetrie</h2>
+      <div class="karte mit-graph">
+        <div>
+          <p>Kommen gerade und ungerade Exponenten vor, wie bei <span class="term">f(x) = 0,5x<sup>3</sup> + x<sup>2</sup> − 2</span>, ist der Graph weder achsensymmetrisch zur y-Achse noch punktsymmetrisch zum Ursprung.</p>
+          <p>Er kann trotzdem zu einer anderen Achse oder einem anderen Punkt symmetrisch sein. Das ist dann aber keine <strong>Standardsymmetrie</strong>. Ein Beispiel ist die Parabel f(x) = (x − 1)<sup>2</sup>, sie ist symmetrisch zur Geraden x = 1.</p>
+        </div>
+        <div class="ganzrational" data-f="0,5x^3+x^2-2" data-beschreibung="Graph ohne Standardsymmetrie"></div>
+      </div>
+      <h2>Nachweis mit f(−x)</h2>
+      <div class="karte">
+        <p>Setze −x für x ein und vereinfache. Dabei gilt (−x)<sup>gerade</sup> = x<sup>gerade</sup> und (−x)<sup>ungerade</sup> = −x<sup>ungerade</sup>.</p>
+        <p><span class="term">f(x) = 2x<sup>4</sup> − x<sup>2</sup> + 3</span>: f(−x) = 2(−x)<sup>4</sup> − (−x)<sup>2</sup> + 3 = 2x<sup>4</sup> − x<sup>2</sup> + 3 = f(x). Also achsensymmetrisch zur y-Achse.</p>
+        <p><span class="term">f(x) = x<sup>3</sup> − 4x</span>: f(−x) = (−x)<sup>3</sup> − 4 · (−x) = −x<sup>3</sup> + 4x = −(x<sup>3</sup> − 4x) = −f(x). Also punktsymmetrisch zum Ursprung.</p>
+      </div>
+      <div class="karte merke abstand">
+        <h3>Merke</h3>
+        <ul>
+          <li><strong>Nur gerade Exponenten</strong> (auch Zahlen ohne x): achsensymmetrisch zur y-Achse, f(−x) = f(x).</li>
+          <li><strong>Nur ungerade Exponenten</strong>: punktsymmetrisch zum Ursprung, f(−x) = −f(x).</li>
+          <li><strong>Gemischt</strong>: keine Standardsymmetrie.</li>
+          <li>Steht der Term als Produkt da, multipliziere ihn zuerst aus.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="beispiele">
+      <h2>Beispiele</h2>
+      <div class="beispiele">
+        <div class="karte">
+          <h3>Zahl ohne x</h3>
+          <p><span class="term">f(x) = x<sup>3</sup> + x + 1</span></p>
+          <p>x<sup>3</sup> und x sind ungerade, aber 1 = 1 · x<sup>0</sup> ist gerade. Gemischt, also keine Standardsymmetrie. Der Graph geht auch nicht durch den Ursprung, denn f(0) = 1.</p>
+        </div>
+        <div class="karte">
+          <h3>Produkt</h3>
+          <p><span class="term">f(x) = x(x<sup>2</sup> − 4)</span></p>
+          <p>Ausmultipliziert: f(x) = x<sup>3</sup> − 4x. Nur ungerade Exponenten, also punktsymmetrisch zum Ursprung.</p>
+        </div>
+        <div class="karte">
+          <h3>Punkte spiegeln</h3>
+          <p>Der Graph von f ist achsensymmetrisch zur y-Achse und geht durch <span class="nowrap">(3 | 5)</span>. Dann geht er auch durch <span class="nowrap">(−3 | 5)</span>.</p>
+          <p>Wäre er punktsymmetrisch zum Ursprung, ginge er durch <span class="nowrap">(−3 | −5)</span>.</p>
+        </div>
+      </div>
+      <h2>Achtung: Typische Fehler</h2>
+      <div class="beispiele">
+        <div class="karte">
+          <h3>Die Zahl ohne x vergessen</h3>
+          <p>f(x) = x<sup>5</sup> − 2x<sup>3</sup> + 4 ist <strong>nicht</strong> punktsymmetrisch zum Ursprung. Die 4 zählt als gerader Exponent.</p>
+        </div>
+        <div class="karte">
+          <h3>Nach den Klammern urteilen</h3>
+          <p>f(x) = (x + 1)<sup>2</sup> sieht „gerade“ aus, ist aber x<sup>2</sup> + 2x + 1. Gemischt, also keine Standardsymmetrie.</p>
+        </div>
+        <div class="karte">
+          <h3>Minus vor der Klammer</h3>
+          <p>−(−x)<sup>2</sup> = −x<sup>2</sup>, aber (−x)<sup>3</sup> = −x<sup>3</sup>. Schreibe beim Einsetzen immer Klammern um −x.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="uebungen">
+      <h2>Übungen</h2>
+      <p>Nach drei richtigen Lösungen kommst du in die nächste Stufe. Gibt es mehr als zwei Stufen, kannst du sie auch selbst wählen. Terme tippst du zum Beispiel so: -x^3+2x. Für Kommazahlen tippst du ein Komma.</p>
+      <div class="karte">
+        <h3>Übung 1: Symmetrie am Term erkennen</h3>
+        <div id="erkennen"></div>
+      </div>
+      <div class="karte">
+        <h3>Übung 2: Nachweis mit f(−x)</h3>
+        <div id="nachweis"></div>
+      </div>
+      <div class="karte">
+        <h3>Übung 3: Punkte spiegeln</h3>
+        <div id="spiegeln"></div>
+      </div>
+      <div class="karte">
+        <h3>Übung 4: Symmetrie am Graphen</h3>
+        <div id="graph"></div>
+      </div>
+    </section>
+    <noscript>
+      <p>Bitte aktiviere JavaScript, damit Navigation und Übungen funktionieren.</p>
+      <p><a href="../../../impressum/index.html">Impressum</a> · <a href="../../../datenschutz/index.html">Datenschutz</a></p>
+    </noscript>
+  </main>
+</body>
+</html>

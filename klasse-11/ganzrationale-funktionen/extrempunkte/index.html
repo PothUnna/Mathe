@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Extrempunkte: lokal und global – Klasse 11</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../../../css/style.css">
+  <script src="../../../js/struktur.js" defer></script>
+  <script src="../../../js/script.js" defer></script>
+  <script src="../../../js/koordinaten.js" defer></script>
+  <script src="uebungen.js" defer></script>
+</head>
+<body data-pfad="klasse-11/ganzrationale-funktionen/extrempunkte">
+  <nav id="pfad" aria-label="Pfad"></nav>
+  <main>
+    <h1>Extrempunkte: lokal und global</h1>
+    <p class="einleitung">Hier lernst du ganzrationale Funktionen kennen und wie man die Hoch- und Tiefpunkte ihrer Graphen beschreibt.</p>
+    <div class="inhalt-links">
+      <a class="knopf" href="#erklaerung">Erklärung</a>
+      <a class="knopf" href="#beispiele">Beispiele</a>
+      <a class="knopf" href="#uebungen">Übungen</a>
+    </div>
+
+    <section id="erklaerung">
+      <h2>Ganzrationale Funktionen</h2>
+      <div class="karte">
+        <p>Eine Funktion wie <span class="term">f(x) = 2x<sup>3</sup> − 4x<sup>2</sup> + x − 5</span> heißt <strong>ganzrationale Funktion</strong>. Ihr Term ist eine Summe aus Potenzen von x mit natürlichen Exponenten, jeweils mit einer Zahl davor.</p>
+        <ul>
+          <li>Der höchste Exponent heißt <strong>Grad</strong> der Funktion. Dieses f hat den Grad 3.</li>
+          <li>Die Zahlen vor den Potenzen heißen <strong>Koeffizienten</strong>, hier 2, −4, 1 und −5.</li>
+          <li>Lineare Funktionen (Grad 1), quadratische Funktionen (Grad 2) und Potenzfunktionen wie f(x) = x<sup>5</sup> sind besondere ganzrationale Funktionen.</li>
+          <li>Keine ganzrationale Funktion ist zum Beispiel f(x) = 1/x, denn hier steht x im Nenner.</li>
+        </ul>
+      </div>
+
+      <h2>Hochpunkte und Tiefpunkte</h2>
+      <div class="karte mit-graph">
+        <div>
+          <p>Der Graph von <span class="term">f(x) = x<sup>3</sup> − 3x</span> hat zwei besondere Punkte:</p>
+          <ul>
+            <li><strong><span class="nowrap">H(−1 | 2)</span></strong> liegt höher als alle Punkte des Graphen in seiner Nähe. Er heißt <strong>Hochpunkt</strong>. Links davon steigt der Graph, rechts davon fällt er.</li>
+            <li><strong><span class="nowrap">T(1 | −2)</span></strong> liegt tiefer als alle Punkte in seiner Nähe. Er heißt <strong>Tiefpunkt</strong>. Hier wechselt der Graph von fallend zu steigend.</li>
+          </ul>
+          <p>Hoch- und Tiefpunkte heißen zusammen <strong>Extrempunkte</strong>.</p>
+        </div>
+        <div class="ganzrational" data-f="x^3-3x" data-punkte="-1,2,H;1,-2,T,u" data-beschreibung="Graph von f(x) = x³ − 3x mit Hochpunkt H(−1 | 2) und Tiefpunkt T(1 | −2)"></div>
+      </div>
+      <div class="karte">
+        <h3>Stelle und Wert</h3>
+        <p>Beim Hochpunkt <span class="nowrap">H(−1 | 2)</span> heißt die x-Koordinate −1 <strong>Extremstelle</strong> (genauer: Maximalstelle). Die y-Koordinate 2 heißt <strong>Extremwert</strong> (genauer: lokales Maximum). Beim Tiefpunkt <span class="nowrap">T(1 | −2)</span> ist 1 die Minimalstelle und −2 das lokale Minimum.</p>
+      </div>
+
+      <h2>Lokal oder global?</h2>
+      <div class="karte mit-graph">
+        <div>
+          <p>Bei <span class="term">f(x) = x<sup>3</sup> − 3x</span> ist H nur in seiner <strong>Nähe</strong> der höchste Punkt. Weiter rechts steigt der Graph immer höher, zum Beispiel ist f(3) = 18. H ist also ein <strong>lokaler</strong> Hochpunkt. Genauso ist T nur ein lokaler Tiefpunkt.</p>
+          <p>Bei <span class="term">f(x) = 0,25x<sup>4</sup> − 2x<sup>2</sup></span> gibt es keinen Punkt, der tiefer liegt als <span class="nowrap">T<sub>1</sub>(−2 | −4)</span> und <span class="nowrap">T<sub>2</sub>(2 | −4)</span>. Beide sind <strong>globale</strong> Tiefpunkte. <span class="nowrap">H(0 | 0)</span> ist nur ein lokaler Hochpunkt.</p>
+          <p>Ein globaler Hochpunkt ist der höchste Punkt des <strong>ganzen</strong> Graphen. Er ist auch immer ein lokaler Hochpunkt. Für Tiefpunkte gilt das genauso.</p>
+        </div>
+        <div class="ganzrational" data-f="0,25x^4-2x^2" data-punkte="-2,-4,T₁,u;0,0,H;2,-4,T₂,u" data-beschreibung="Graph von f(x) = 0,25x⁴ − 2x² mit zwei Tiefpunkten und einem Hochpunkt"></div>
+      </div>
+      <div class="karte">
+        <p><strong>Hinweis:</strong> Ein Bild zeigt immer nur einen Ausschnitt. Wir gehen davon aus, dass der Graph außerhalb des Bildes so weiterläuft, wie er das Bild verlässt: immer weiter nach oben oder nach unten. Warum das so ist, lernst du auf der Seite zum Randverhalten.</p>
+      </div>
+
+      <h2>Auf einem Intervall</h2>
+      <div class="karte mit-graph">
+        <div>
+          <p>Oft betrachtet man eine Funktion nur auf einem Intervall, zum Beispiel <span class="term">f(x) = 0,25x<sup>4</sup> − 2x<sup>2</sup></span> auf [−1; 3]. Dann kann der größte oder kleinste Funktionswert auch am <strong>Rand</strong> liegen:</p>
+          <ul>
+            <li>Ränder: f(−1) = −1,75 und f(3) = 2,25</li>
+            <li>Extrempunkte im Intervall: <span class="nowrap">H(0 | 0)</span> und <span class="nowrap">T(2 | −4)</span></li>
+          </ul>
+          <p>Der größte Wert ist 2,25 bei x = 3, also am Rand. Er heißt <strong>globales Maximum</strong> auf [−1; 3]. Der kleinste Wert ist −4 bei x = 2, das <strong>globale Minimum</strong>.</p>
+        </div>
+        <div class="ganzrational" data-f="0,25x^4-2x^2" data-intervall="-1,3" data-punkte="0,0,H;2,-4,T,u" data-beschreibung="Graph von f(x) = 0,25x⁴ − 2x² auf dem Intervall von −1 bis 3"></div>
+      </div>
+      <div class="karte merke abstand">
+        <h3>Merke</h3>
+        <ul>
+          <li><strong>Hochpunkt</strong> (lokal): höher als alle Punkte des Graphen in seiner Nähe. <strong>Tiefpunkt</strong> entsprechend tiefer.</li>
+          <li><strong>Global</strong>: der höchste bzw. tiefste Punkt des ganzen Graphen. Es kann mehrere gleich hohe geben oder auch gar keinen.</li>
+          <li>Ein Extrempunkt <span class="nowrap">(x | y)</span>: x ist die <strong>Extremstelle</strong>, y der <strong>Extremwert</strong>.</li>
+          <li>Auf einem Intervall [a; b] vergleichst du die Extremwerte mit den Randwerten f(a) und f(b).</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="beispiele">
+      <h2>Beispiele</h2>
+      <div class="beispiele">
+        <div class="karte">
+          <h3>Ist der Hochpunkt global?</h3>
+          <p>f(x) = x<sup>3</sup> − 3x hat den Hochpunkt <span class="nowrap">H(−1 | 2)</span>.</p>
+          <p>f(3) = 27 − 9 = 18 ist größer als 2. Also ist H nicht der höchste Punkt des Graphen, sondern nur ein lokaler Hochpunkt.</p>
+        </div>
+        <div class="karte">
+          <h3>Größter Wert auf einem Intervall</h3>
+          <p>f(x) = x<sup>3</sup> − 3x auf [−3; 1,5]</p>
+          <p>Ränder: f(−3) = −18 und f(1,5) = −1,125. Im Inneren: <span class="nowrap">H(−1 | 2)</span> und <span class="nowrap">T(1 | −2)</span>.</p>
+          <p>Größter Wert: 2 bei x = −1. Kleinster Wert: −18 bei x = −3, also am Rand.</p>
+        </div>
+        <div class="karte">
+          <h3>Gut zu wissen</h3>
+          <p>Eine ganzrationale Funktion vom Grad n hat höchstens n − 1 Extrempunkte. Grad 3: höchstens 2. Grad 4: höchstens 3.</p>
+        </div>
+      </div>
+      <h2>Achtung: Typische Fehler</h2>
+      <div class="beispiele">
+        <div class="karte">
+          <h3>Lokal heißt nicht „höchster Punkt im Bild“</h3>
+          <p>Ein Hochpunkt muss nur höher sein als die Punkte in seiner Nähe. Ob er auch global ist, entscheidet der ganze Graph, also auch der Teil außerhalb des Bildes.</p>
+        </div>
+        <div class="karte">
+          <h3>Ränder vergessen</h3>
+          <p>Auf einem Intervall kann der größte Funktionswert am Rand liegen. Ein Randpunkt ist aber kein Hochpunkt, denn auf einer Seite gibt es keine Nachbarpunkte.</p>
+        </div>
+        <div class="karte">
+          <h3>Stelle und Wert verwechseln</h3>
+          <p>Bei <span class="nowrap">T(1 | −2)</span> ist die Extremstelle 1 und der Extremwert −2. Die Stelle ist immer die x-Koordinate.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="uebungen">
+      <h2>Übungen</h2>
+      <p>Nach drei richtigen Lösungen kommst du in die nächste Stufe. Gibt es mehr als zwei Stufen, kannst du sie auch selbst wählen. Kommazahlen tippst du mit Komma.</p>
+      <div class="karte">
+        <h3>Übung 1: Extrempunkte am Graphen</h3>
+        <div id="ablesen"></div>
+      </div>
+      <div class="karte">
+        <h3>Übung 2: Lokal oder global?</h3>
+        <div id="global"></div>
+      </div>
+      <div class="karte">
+        <h3>Übung 3: Größter und kleinster Wert auf einem Intervall</h3>
+        <div id="intervall"></div>
+      </div>
+    </section>
+    <noscript>
+      <p>Bitte aktiviere JavaScript, damit Navigation und Übungen funktionieren.</p>
+      <p><a href="../../../impressum/index.html">Impressum</a> · <a href="../../../datenschutz/index.html">Datenschutz</a></p>
+    </noscript>
+  </main>
+</body>
+</html>

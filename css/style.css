@@ -287,6 +287,7 @@ fieldset:disabled .zeichnen, fieldset:disabled .griff { cursor: default; }
 @media (min-width: 40rem) { .mit-graph { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); } }
 .term { white-space: nowrap; font-weight: 600; }
 .term-gross { font-size: 1.4rem; text-align: center; }
+.angaben { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; column-gap: 2.5rem; }
 .rat { white-space: nowrap; }
 .term-eingabe, .werte { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; font-size: 1.3rem; margin-bottom: 1rem; }
 .werte { column-gap: 2.5rem; }
@@ -321,6 +322,12 @@ fieldset:disabled .zeichnen, fieldset:disabled .griff { cursor: default; }
 }
 .dezimal-gross { font-size: 1.6rem; font-weight: 700; }
 
+.wertetabelle td, .wertetabelle th { min-width: 4.5rem; }
+.wertetabelle input {
+  width: 4.5rem; height: 48px; text-align: center; font: inherit; color: inherit;
+  background: #fff; border: 2px solid var(--leise); border-radius: 8px;
+}
+
 /* Fußzeile */
 footer { background: var(--flaeche); border-top: 1px solid var(--linie); padding-bottom: env(safe-area-inset-bottom, 0px); }
 footer nav { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 2rem; padding-block: .25rem; }
@@ -329,3 +336,21 @@ footer a { display: flex; align-items: center; min-height: 44px; color: var(--le
 .platzhalter { background: #fff3b0; padding-inline: .2em; }
 
 @media print { #pfad, footer, .knoepfe { display: none; } body { background: #fff; } }
+.koordinaten .hilfslinie path { stroke-dasharray: 8 6; stroke-width: 2.5; }
+.koordinaten .hilfslinie text { font-size: 16px; }
+.koordinaten .normal path { stroke: #8a96a3; stroke-width: 2.5; stroke-dasharray: 7 6; }
+.koordinaten .gerade text { paint-order: stroke; stroke: #fff; stroke-width: 5px; stroke-linejoin: round; }
+.ergaenzung { color: var(--achtung); }
+.kachel.verweis { background: var(--grund); border-style: dashed; }
+.kachel.verweis .kachel-titel { font-size: 1.15rem; }
+.legende { display: flex; flex-wrap: wrap; justify-content: center; gap: .25rem 1.5rem; margin-top: -.5rem; font-weight: 700; }
+.legende .g1 { color: var(--akzent); } .legende .g2 { color: var(--achtung); } .legende .g3 { color: var(--gut); }
+.nowrap { white-space: nowrap; }
+.koordinaten .asymptote { stroke: var(--leise); stroke-width: 1.5; stroke-dasharray: 5 5; }
+.legende .grau { color: var(--leise); }
+.koordinaten .punkt-name { font-size: 18px; font-weight: 700; paint-order: stroke; stroke: #fff; stroke-width: 5px; stroke-linejoin: round; }
+.koordinaten .punkt.rand { fill: #fff; stroke: var(--akzent); stroke-width: 3; }
+.koordinaten .punkt.gegeben { fill: var(--achtung); }
+.art.terme { display: grid; grid-template-columns: minmax(0, 1fr); margin-bottom: 1rem; }
+.art.terme .term { white-space: normal; }
+.art.terme button { min-height: 3.5rem; font-size: 1.2rem; color: var(--schrift); }

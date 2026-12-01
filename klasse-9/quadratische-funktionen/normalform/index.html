@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Normalform und quadratische Ergänzung – Klasse 9</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../../../css/style.css">
+  <script src="../../../js/struktur.js" defer></script>
+  <script src="../../../js/script.js" defer></script>
+  <script src="../../../js/koordinaten.js" defer></script>
+  <script src="uebungen.js" defer></script>
+</head>
+<body data-pfad="klasse-9/quadratische-funktionen/normalform">
+  <nav id="pfad" aria-label="Pfad"></nav>
+  <main>
+    <h1>Normalform und quadratische Ergänzung</h1>
+    <p class="einleitung">Hier lernst du die Normalform kennen und wie man zwischen Normalform und Scheitelpunktform umwandelt.</p>
+    <div class="inhalt-links">
+      <a class="knopf" href="#erklaerung">Erklärung</a>
+      <a class="knopf" href="#beispiele">Beispiele</a>
+      <a class="knopf" href="#uebungen">Übungen</a>
+    </div>
+
+    <section id="erklaerung">
+      <h2>Zwei Schreibweisen für dieselbe Parabel</h2>
+        <div class="karte mit-graph">
+          <div>
+          <p>Dieselbe Funktion kann man auf zwei Arten schreiben:</p>
+          <ul>
+            <li><strong>Scheitelpunktform:</strong> <span class="term">f(x) = (x − 3)² − 4</span><br>Hier siehst du sofort den Scheitelpunkt S(3 | −4).</li>
+            <li><strong>Normalform:</strong> <span class="term">f(x) = x² − 6x + 5</span><br>Hier siehst du sofort den Schnittpunkt mit der y-Achse (0 | 5).</li>
+          </ul>
+          <p>Allgemein heißt <span class="term">f(x) = x² + px + q</span> <strong>Normalform</strong>. Steht vor dem x² noch ein Faktor, schreibt man <span class="term">f(x) = ax² + bx + c</span>.</p>
+          </div>
+          <div class="parabeln" data-a="1,3,-4" data-punkt="3,-4;0,5"></div>
+        </div>
+      <h2>Von der Scheitelpunktform zur Normalform</h2>
+      <div class="karte">
+        <p>Löse die Klammer mit einer <strong>binomischen Formel</strong> auf und fasse zusammen:</p>
+          <p class="gleichung">(x − 3)² − 4</p>
+          <p class="gleichung"><span>=</span> x² − 2 · 3 · x + 3² − 4</p>
+          <p class="gleichung"><span>=</span> x² − 6x + 9 − 4</p>
+          <p class="gleichung"><span>=</span> <strong>x² − 6x + 5</strong></p>
+        <p>Zur Erinnerung: (x − d)² = x² − 2dx + d² und (x + d)² = x² + 2dx + d².</p>
+      </div>
+
+      <h2>Von der Normalform zur Scheitelpunktform: quadratische Ergänzung</h2>
+      <div class="karte">
+          <p>Ziel: <span class="term">x² − 6x + 5</span> so umschreiben, dass eine binomische Formel entsteht.</p>
+        <ol>
+          <li>Nimm die <strong>Hälfte</strong> der Zahl vor dem x: Die Hälfte von −6 ist −3.</li>
+          <li><strong>Quadriere</strong> sie: (−3)² = 9.</li>
+          <li><strong>Addiere und subtrahiere</strong> diese Zahl. So ändert sich der Wert nicht:</li>
+        </ol>
+          <p class="gleichung">x² − 6x + 5 <span>=</span> x² − 6x <strong class="ergaenzung">+ 9 − 9</strong> + 5</p>
+          <p>Die ersten drei Glieder bilden jetzt eine binomische Formel:</p>
+          <p class="gleichung"><span>=</span> (x − 3)² − 9 + 5</p>
+          <p class="gleichung"><span>=</span> <strong>(x − 3)² − 4</strong></p>
+          <p>Der Scheitelpunkt ist S(3 | −4).</p>
+      </div>
+      <div class="karte merke abstand">
+        <h3>Merke: quadratische Ergänzung</h3>
+        <ol>
+          <li>Halbiere die Zahl vor dem x.</li>
+          <li>Quadriere das Ergebnis.</li>
+          <li>Addiere und subtrahiere diese Zahl.</li>
+          <li>Schreibe die ersten drei Glieder als Klammer im Quadrat und fasse die Zahlen dahinter zusammen.</li>
+        </ol>
+        <p>Für f(x) = x² + px + q gilt damit: Der Scheitelpunkt ist <strong>S(−p/2 | q − (p/2)²)</strong>.</p>
+      </div>
+    </section>
+
+    <section id="beispiele">
+      <h2>Beispiele</h2>
+      <div class="beispiele">
+        <div class="karte">
+          <h3>Mit Plus</h3>
+          <p><span class="term">f(x) = x² + 4x + 1</span></p>
+          <p>Hälfte von 4 ist 2, und 2² = 4:</p>
+          <p class="gleichung"><span>=</span> x² + 4x <strong class="ergaenzung">+ 4 − 4</strong> + 1</p>
+          <p class="gleichung"><span>=</span> (x + 2)² − 3</p>
+          <p>S(−2 | −3)</p>
+        </div>
+        <div class="karte">
+          <h3>Ungerade Zahl vor dem x</h3>
+          <p><span class="term">f(x) = x² − 3x + 1</span></p>
+          <p>Hälfte von −3 ist −1,5, und (−1,5)² = 2,25:</p>
+          <p class="gleichung"><span>=</span> x² − 3x <strong class="ergaenzung">+ 2,25 − 2,25</strong> + 1</p>
+          <p class="gleichung"><span>=</span> (x − 1,5)² − 1,25</p>
+          <p>S(1,5 | −1,25)</p>
+        </div>
+        <div class="karte">
+          <h3>Mit Faktor vor dem x²</h3>
+          <p><span class="term">f(x) = 2x² − 8x + 3</span></p>
+          <p>Klammere den Faktor 2 bei den ersten beiden Gliedern aus:</p>
+          <p class="gleichung"><span>=</span> 2(x² − 4x) + 3</p>
+          <p class="gleichung"><span>=</span> 2(x² − 4x <strong class="ergaenzung">+ 4 − 4</strong>) + 3</p>
+          <p class="gleichung"><span>=</span> 2((x − 2)² − 4) + 3</p>
+          <p class="gleichung"><span>=</span> 2(x − 2)² − 8 + 3</p>
+          <p class="gleichung"><span>=</span> 2(x − 2)² − 5</p>
+          <p>S(2 | −5). Achtung: Die −4 in der Klammer wird auch mal 2 genommen.</p>
+        </div>
+        <div class="karte">
+          <h3>Zurückrechnen zur Probe</h3>
+          <p><span class="term">f(x) = −(x + 1)² + 3</span></p>
+          <p class="gleichung"><span>=</span> −(x² + 2x + 1) + 3</p>
+          <p class="gleichung"><span>=</span> −x² − 2x − 1 + 3</p>
+          <p class="gleichung"><span>=</span> −x² − 2x + 2</p>
+          <p>Das Minus vor der Klammer ändert alle Vorzeichen in der Klammer.</p>
+        </div>
+      </div>
+      <h2>Achtung: Typische Fehler</h2>
+      <div class="beispiele">
+        <div class="karte">
+          <h3>Mittleres Glied vergessen</h3>
+          <p>(x − 3)² ist <strong>nicht</strong> x² − 9, sondern x² − 6x + 9.</p>
+        </div>
+        <div class="karte">
+          <h3>Nur addiert</h3>
+          <p>Bei der quadratischen Ergänzung muss die Zahl auch wieder <strong>abgezogen</strong> werden. Sonst ändert sich die Funktion.</p>
+        </div>
+        <div class="karte">
+          <h3>Vorzeichen in der Klammer</h3>
+          <p>x² + 6x + … wird zu (x <strong>+</strong> 3)². Der Scheitelpunkt liegt dann bei x = <strong>−3</strong>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="uebungen">
+      <h2>Übungen</h2>
+      <p>Nach drei richtigen Lösungen kommst du in die nächste Stufe. Gibt es mehr als zwei Stufen, kannst du sie auch selbst wählen. Das Hochzeichen ² schreibst du als ^2, zum Beispiel x^2-6x+5 oder (x-3)^2-4. Kommazahlen mit Komma.</p>
+      <div class="karte">
+        <h3>Übung 1: Scheitelpunktform → Normalform</h3>
+        <div id="innormal"></div>
+      </div>
+      <div class="karte">
+        <h3>Übung 2: Normalform → Scheitelpunktform</h3>
+        <div id="inscheitel"></div>
+      </div>
+      <div class="karte">
+        <h3>Übung 3: Scheitelpunkt bestimmen</h3>
+        <div id="scheitelpunkt"></div>
+      </div>
+      <div class="karte">
+        <h3>Übung 4: Gleiche Funktionen finden</h3>
+        <div id="zuordnen"></div>
+      </div>
+      <div class="karte">
+        <h3>Übung 5: Parabel zur Normalform zeichnen</h3>
+        <div id="zeichnen"></div>
+      </div>
+    </section>
+    <noscript>
+      <p>Bitte aktiviere JavaScript, damit Navigation und Übungen funktionieren.</p>
+      <p><a href="../../../impressum/index.html">Impressum</a> · <a href="../../../datenschutz/index.html">Datenschutz</a></p>
+    </noscript>
+  </main>
+</body>
+</html>

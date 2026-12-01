@@ -45,7 +45,7 @@ function el(name, attribute = {}, ...inhalt) {
   if (kacheln) {
     for (const kind of (knoten.kinder || []).filter((k) => !k.fusszeile)) {
       kacheln.append(
-        el("a", { class: "kachel", href: seitenAdresse([...ordner, kind.ordner]) },
+        el("a", { class: "kachel" + (kind.verweis ? " verweis" : ""), href: seitenAdresse(kind.verweis || [...ordner, kind.ordner]) },
           el("span", { class: "kachel-titel" }, kind.titel),
           el("span", { class: "kachel-text" }, kind.text || ""))
       );

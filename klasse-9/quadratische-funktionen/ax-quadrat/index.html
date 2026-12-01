@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Funktionen der Form f(x) = ax² – Klasse 9</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../../../css/style.css">
+  <script src="../../../js/struktur.js" defer></script>
+  <script src="../../../js/script.js" defer></script>
+  <script src="../../../js/koordinaten.js" defer></script>
+  <script src="uebungen.js" defer></script>
+</head>
+<body data-pfad="klasse-9/quadratische-funktionen/ax-quadrat">
+  <nav id="pfad" aria-label="Pfad"></nav>
+  <main>
+    <h1>Funktionen der Form f(x) = ax²</h1>
+    <p class="einleitung">Hier lernst du die Normalparabel kennen und wie der Faktor a ihre Form verändert.</p>
+    <div class="inhalt-links">
+      <a class="knopf" href="#erklaerung">Erklärung</a>
+      <a class="knopf" href="#beispiele">Beispiele</a>
+      <a class="knopf" href="#uebungen">Übungen</a>
+    </div>
+
+    <section id="erklaerung">
+      <h2>Die Normalparabel f(x) = x²</h2>
+        <div class="karte">
+          <p>Bei <span class="term">f(x) = x²</span> wird jede Zahl mit sich selbst multipliziert. So entsteht diese Wertetabelle:</p>
+          <div class="tabelle"><table class="wertetabelle">
+            <tr><th scope="row">x</th><td>−3</td><td>−2</td><td>−1</td><td>0</td><td>1</td><td>2</td><td>3</td></tr>
+            <tr><th scope="row">f(x)</th><td>9</td><td>4</td><td>1</td><td>0</td><td>1</td><td>4</td><td>9</td></tr>
+          </table></div>
+        </div>
+        <div class="karte mit-graph">
+          <div>
+          <p>Der Graph ist eine <strong>Parabel</strong>. Diese besondere Parabel heißt <strong>Normalparabel</strong>.</p>
+          <ul>
+            <li>Der tiefste Punkt ist der <strong>Scheitelpunkt</strong> S(0 | 0).</li>
+            <li>Die Parabel ist <strong>symmetrisch zur y-Achse</strong>: f(−2) und f(2) sind gleich, denn (−2)² = 4 und 2² = 4.</li>
+            <li>Die Funktionswerte sind nie negativ.</li>
+          </ul>
+          </div>
+          <div class="parabeln" data-a="1" data-punkt="-2,4;-1,1;0,0;1,1;2,4"></div>
+        </div>
+      <h2>Probiere es aus</h2>
+      <div class="karte">
+        <p>Verändere a. Die gestrichelte Linie ist die Normalparabel zum Vergleich. Was passiert, wenn a größer als 1 ist? Zwischen 0 und 1? Negativ?</p>
+        <div id="ausprobieren"></div>
+      </div>
+
+      <h2>Der Faktor a</h2>
+      <div class="beispiele">
+        <div class="karte">
+          <h3>a > 1: gestreckt</h3>
+          <div class="parabeln" data-a="2" data-normal data-max="4"></div>
+          <p><span class="term">f(x) = 2x²</span> ist <strong>enger</strong> als die Normalparabel (grau gestrichelt). Jeder Funktionswert ist doppelt so groß.</p>
+        </div>
+        <div class="karte">
+          <h3>0 &lt; a &lt; 1: gestaucht</h3>
+          <div class="parabeln" data-a="1/2" data-normal data-max="4"></div>
+          <p><span class="term">f(x) = <span class="bruch" role="img" aria-label="1 durch 2"><span>1</span><span>2</span></span>x²</span> ist <strong>weiter</strong> als die Normalparabel. Jeder Funktionswert ist nur halb so groß.</p>
+        </div>
+        <div class="karte">
+          <h3>a &lt; 0: nach unten geöffnet</h3>
+          <div class="parabeln" data-a="-1" data-normal data-max="4"></div>
+          <p><span class="term">f(x) = −x²</span> ist die an der x-Achse <strong>gespiegelte</strong> Normalparabel. Der Scheitelpunkt ist jetzt der höchste Punkt.</p>
+        </div>
+      </div>
+      <div class="karte merke abstand">
+        <h3>Merke</h3>
+        <ul>
+          <li>Der Graph von f(x) = ax² ist eine Parabel mit dem Scheitelpunkt <strong>S(0 | 0)</strong>. Sie ist symmetrisch zur y-Achse.</li>
+          <li><strong>a &gt; 0:</strong> nach oben geöffnet. <strong>a &lt; 0:</strong> nach unten geöffnet.</li>
+          <li>Ist a ohne Vorzeichen <strong>größer als 1</strong>, ist die Parabel <strong>gestreckt</strong> (enger). Liegt es <strong>zwischen 0 und 1</strong>, ist sie <strong>gestaucht</strong> (weiter).</li>
+          <li>Bei a = 1 ist es die Normalparabel.</li>
+          <li>Im Punkt mit x = 1 gilt f(1) = a. Dort kannst du a direkt ablesen.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="beispiele">
+      <h2>Beispiele</h2>
+      <div class="beispiele">
+        <div class="karte">
+          <h3>Wertetabelle mit Minus</h3>
+          <p><span class="term">f(x) = −2x²</span></p>
+          <div class="tabelle"><table class="wertetabelle">
+            <tr><th scope="row">x</th><td>−2</td><td>−1</td><td>0</td><td>1</td><td>2</td></tr>
+            <tr><th scope="row">f(x)</th><td>−8</td><td>−2</td><td>0</td><td>−2</td><td>−8</td></tr>
+          </table></div>
+          <p>Rechne zuerst das Quadrat, dann mal a: f(−2) = −2 · (−2)² = −2 · 4 = −8.</p>
+        </div>
+        <div class="karte">
+          <h3>a aus einem Punkt bestimmen</h3>
+          <p>Die Parabel f(x) = ax² geht durch P(2 | 2). Setze ein:</p>
+          <p class="gleichung">2 <span>=</span> a · 2²</p>
+          <p class="gleichung">2 <span>=</span> a · 4 <span>&nbsp;|&nbsp;: 4</span></p>
+          <p class="gleichung">a <span>=</span> <span class="bruch" role="img" aria-label="1 durch 2"><span>1</span><span>2</span></span></p>
+          <p>Also <span class="term">f(x) = <span class="bruch" role="img" aria-label="1 durch 2"><span>1</span><span>2</span></span>x²</span>. Die Parabel ist gestaucht.</p>
+        </div>
+        <div class="karte">
+          <h3>Punktprobe</h3>
+          <p>Liegt P(−3 | 18) auf dem Graphen von <span class="term">f(x) = 2x²</span>?</p>
+          <p class="gleichung">f(−3) <span>=</span> 2 · (−3)² <span>=</span> 2 · 9 <span>=</span> 18</p>
+          <p>Es kommt 18 heraus. <strong>P liegt auf dem Graphen.</strong></p>
+        </div>
+      </div>
+      <h2>Achtung: Typische Fehler</h2>
+      <div class="beispiele">
+        <div class="karte">
+          <h3>Minus mal Minus</h3>
+          <p>(−3)² = (−3) · (−3) = <strong>9</strong>, nicht −9. Ein Quadrat ist nie negativ.</p>
+        </div>
+        <div class="karte">
+          <h3>Quadrat zuerst</h3>
+          <p>Bei f(x) = −x² ist f(3) = −(3²) = <strong>−9</strong>. Das Minus gehört zu a, nicht zum x.</p>
+        </div>
+        <div class="karte">
+          <h3>Quadrieren ist nicht verdoppeln</h3>
+          <p>x² bedeutet x · x. Also 5² = 25 und nicht 10.</p>
+        </div>
+        <div class="karte">
+          <h3>Gestreckt oder gestaucht?</h3>
+          <p>a = 3 macht die Parabel <strong>enger</strong>, a = <span class="bruch" role="img" aria-label="1 durch 3"><span>1</span><span>3</span></span> macht sie <strong>weiter</strong>. Bei a = −3 ist sie nach unten geöffnet und ebenfalls enger.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="uebungen">
+      <h2>Übungen</h2>
+      <p>Nach drei richtigen Lösungen kommst du in die nächste Stufe. Gibt es mehr als zwei Stufen, kannst du sie auch selbst wählen. Kommazahlen schreibst du mit Komma, Brüche mit Schrägstrich. Ein Minuszeichen tippst du mit ein.</p>
+      <div class="karte">
+        <h3>Übung 1: Wertetabelle</h3>
+        <div id="tabelle"></div>
+      </div>
+      <div class="karte">
+        <h3>Übung 2: Eigenschaften erkennen</h3>
+        <div id="eigenschaften"></div>
+      </div>
+      <div class="karte">
+        <h3>Übung 3: a am Graphen ablesen</h3>
+        <div id="ablesen"></div>
+      </div>
+      <div class="karte">
+        <h3>Übung 4: Parabeln und Terme zuordnen</h3>
+        <div id="zuordnen"></div>
+      </div>
+      <div class="karte">
+        <h3>Übung 5: Punktprobe und a bestimmen</h3>
+        <div id="punkt"></div>
+      </div>
+    </section>
+    <noscript>
+      <p>Bitte aktiviere JavaScript, damit Navigation und Übungen funktionieren.</p>
+      <p><a href="../../../impressum/index.html">Impressum</a> · <a href="../../../datenschutz/index.html">Datenschutz</a></p>
+    </noscript>
+  </main>
+</body>
+</html>

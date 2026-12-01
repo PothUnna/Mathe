@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Scheitelpunktform – Klasse 9</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../../../css/style.css">
+  <script src="../../../js/struktur.js" defer></script>
+  <script src="../../../js/script.js" defer></script>
+  <script src="../../../js/koordinaten.js" defer></script>
+  <script src="uebungen.js" defer></script>
+</head>
+<body data-pfad="klasse-9/quadratische-funktionen/scheitelpunktform">
+  <nav id="pfad" aria-label="Pfad"></nav>
+  <main>
+    <h1>Scheitelpunktform</h1>
+    <p class="einleitung">Hier lernst du, wie man Parabeln verschiebt und wie man den Scheitelpunkt direkt am Term abliest.</p>
+    <div class="inhalt-links">
+      <a class="knopf" href="#erklaerung">Erklärung</a>
+      <a class="knopf" href="#beispiele">Beispiele</a>
+      <a class="knopf" href="#uebungen">Übungen</a>
+    </div>
+
+    <section id="erklaerung">
+      <h2>Die Scheitelpunktform</h2>
+      <div class="karte">
+        <p>Eine quadratische Funktion in <strong>Scheitelpunktform</strong> sieht so aus:</p>
+        <p class="gleichung term-gross"><span class="term">f(x) = a(x − d)² + e</span></p>
+        <p>Ihr Graph ist eine Parabel mit dem <strong>Scheitelpunkt S(d | e)</strong>. Sie ist so geformt wie f(x) = ax², nur verschoben: um <strong>d nach rechts</strong> und um <strong>e nach oben</strong>.</p>
+      </div>
+      <h2>Probiere es aus</h2>
+      <div class="karte">
+        <p>Verändere a, d und e. Beobachte, wohin der Scheitelpunkt wandert.</p>
+        <div id="ausprobieren"></div>
+      </div>
+
+      <h2>Verschieben nach oben und unten</h2>
+        <div class="karte mit-graph">
+          <div>
+          <p>Bei <span class="term">f(x) = x² + 2</span> wird zu jedem Funktionswert 2 addiert. Die Normalparabel wandert um <strong>2 nach oben</strong>. Der Scheitelpunkt ist S(0 | 2).</p>
+          <p>Bei <span class="term">f(x) = x² − 3</span> wandert sie um 3 nach unten: S(0 | −3).</p>
+          </div>
+          <div class="parabeln" data-a="1,0,2;1,0,-3" data-normal data-namen="f,g"></div>
+        </div>
+      <h2>Verschieben nach rechts und links</h2>
+        <div class="karte mit-graph">
+          <div>
+          <p>Bei <span class="term">f(x) = (x − 2)²</span> ist der Funktionswert 0, wenn x − 2 = 0 ist, also bei <strong>x = 2</strong>. Die Parabel wandert um <strong>2 nach rechts</strong>: S(2 | 0).</p>
+          <p>Bei <span class="term">f(x) = (x + 3)²</span> ist der Wert 0 bei x = −3. Die Parabel wandert um 3 nach <strong>links</strong>: S(−3 | 0).</p>
+          <p><strong>Achtung:</strong> Minus in der Klammer bedeutet nach rechts, Plus bedeutet nach links.</p>
+          </div>
+          <div class="parabeln" data-a="1,2,0;1,-3,0" data-normal data-namen="f,g"></div>
+        </div>
+      <h2>Alles zusammen</h2>
+        <div class="karte mit-graph">
+          <div>
+          <p><span class="term">f(x) = 2(x − 1)² − 3</span></p>
+          <ul>
+            <li>a = 2: nach oben geöffnet, gestreckt</li>
+            <li>(x − 1): um 1 nach rechts</li>
+            <li>− 3: um 3 nach unten</li>
+          </ul>
+          <p>Der Scheitelpunkt ist <strong>S(1 | −3)</strong>.</p>
+          </div>
+          <div class="parabeln" data-a="2,1,-3" data-punkt="1,-3"></div>
+        </div>
+      <div class="karte merke abstand">
+        <h3>Merke</h3>
+        <ul>
+          <li>f(x) = a(x − d)² + e hat den Scheitelpunkt <strong>S(d | e)</strong>.</li>
+          <li><strong>Vorsicht beim Vorzeichen von d:</strong> (x − 4)² bedeutet d = 4, (x + 4)² bedeutet d = −4.</li>
+          <li>e kannst du direkt ablesen, mit Vorzeichen.</li>
+          <li>a bestimmt die Form wie bei f(x) = ax²: Vorzeichen für oben oder unten geöffnet, Größe für gestreckt oder gestaucht.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="beispiele">
+      <h2>Beispiele</h2>
+      <div class="beispiele">
+        <div class="karte">
+          <h3>Parabel zeichnen</h3>
+          <p><span class="term">f(x) = (x + 1)² − 2</span></p>
+          <ol>
+            <li>Scheitelpunkt S(−1 | −2) eintragen.</li>
+            <li>Wie bei der Normalparabel weitergehen: 1 nach rechts und 1 nach oben, 2 nach rechts und 4 nach oben. Genauso nach links.</li>
+            <li>Die Punkte zu einer Parabel verbinden.</li>
+          </ol>
+          <div class="parabeln" data-a="1,-1,-2" data-punkt="-1,-2;0,-1;-2,-1;1,2;-3,2" data-max="4"></div>
+          <p>Ist a = 2, geht es von S aus 1 nach rechts und <strong>2</strong> nach oben, denn 2 · 1² = 2.</p>
+        </div>
+        <div class="karte">
+          <h3>Term am Graphen ablesen</h3>
+          <div class="parabeln" data-a="-1,2,3" data-punkt="2,3;3,2" data-max="4"></div>
+          <ol>
+            <li>Scheitelpunkt ablesen: S(2 | 3), also d = 2 und e = 3.</li>
+            <li>Vom Scheitelpunkt 1 nach rechts: Es geht 1 nach unten. Also ist a = −1.</li>
+            <li>Einsetzen: <span class="term">f(x) = −(x − 2)² + 3</span></li>
+          </ol>
+        </div>
+        <div class="karte">
+          <h3>a aus einem Punkt bestimmen</h3>
+          <p>Eine Parabel hat den Scheitelpunkt S(1 | −2) und geht durch P(3 | 6).</p>
+          <p class="gleichung">6 <span>=</span> a · (3 − 1)² − 2</p>
+          <p class="gleichung">6 <span>=</span> a · 4 − 2 <span>&nbsp;|&nbsp;+ 2</span></p>
+          <p class="gleichung">8 <span>=</span> a · 4 <span>&nbsp;|&nbsp;: 4</span></p>
+          <p class="gleichung">a <span>=</span> 2</p>
+          <p><span class="term">f(x) = 2(x − 1)² − 2</span></p>
+        </div>
+      </div>
+      <h2>Achtung: Typische Fehler</h2>
+      <div class="beispiele">
+        <div class="karte">
+          <h3>Vorzeichen von d</h3>
+          <p>Bei f(x) = (x + 5)² ist der Scheitelpunkt S(<strong>−5</strong> | 0) und nicht S(5 | 0).</p>
+        </div>
+        <div class="karte">
+          <h3>x und y vertauscht</h3>
+          <p>Bei f(x) = (x − 1)² + 4 ist S(1 | 4). Die Zahl in der Klammer gehört zur x-Koordinate.</p>
+        </div>
+        <div class="karte">
+          <h3>a gilt nur für die Klammer</h3>
+          <p>Bei f(x) = 3(x − 2)² + 1 wird nur die Klammer mal 3 genommen, nicht das + 1. Der Scheitelpunkt bleibt S(2 | 1).</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="uebungen">
+      <h2>Übungen</h2>
+      <p>Nach drei richtigen Lösungen kommst du in die nächste Stufe. Gibt es mehr als zwei Stufen, kannst du sie auch selbst wählen. Ein Minuszeichen tippst du mit ein. Das Hochzeichen ² schreibst du als ^2, zum Beispiel 2(x-1)^2+3.</p>
+      <div class="karte">
+        <h3>Übung 1: Scheitelpunkt am Term ablesen</h3>
+        <div id="scheitel"></div>
+      </div>
+      <div class="karte">
+        <h3>Übung 2: Parabel zeichnen</h3>
+        <div id="zeichnen"></div>
+      </div>
+      <div class="karte">
+        <h3>Übung 3: Term am Graphen ablesen</h3>
+        <div id="ablesen"></div>
+      </div>
+      <div class="karte">
+        <h3>Übung 4: Parabeln und Terme zuordnen</h3>
+        <div id="zuordnen"></div>
+      </div>
+      <div class="karte">
+        <h3>Übung 5: Term aus Scheitelpunkt und Punkt</h3>
+        <div id="aufstellen"></div>
+      </div>
+    </section>
+    <noscript>
+      <p>Bitte aktiviere JavaScript, damit Navigation und Übungen funktionieren.</p>
+      <p><a href="../../../impressum/index.html">Impressum</a> · <a href="../../../datenschutz/index.html">Datenschutz</a></p>
+    </noscript>
+  </main>
+</body>
+</html>

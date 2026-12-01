@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
-  <title>Steigung und y-Achsenabschnitt – Klasse 8</title>
+  <title>Lineare Funktionen – Klasse 8</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="../../../css/style.css">
   <script src="../../../js/struktur.js" defer></script>
@@ -15,8 +15,8 @@
 <body data-pfad="klasse-8/lineare-funktionen/steigung-und-achsenabschnitt">
   <nav id="pfad" aria-label="Pfad"></nav>
   <main>
-    <h1>Steigung und y-Achsenabschnitt</h1>
-    <p class="einleitung">Hier lernst du, wie man Graphen zu <span class="term">f(x) = mx + b</span> zeichnet und den Term am Graphen abliest.</p>
+    <h1>Lineare Funktionen</h1>
+    <p class="einleitung">Hier lernst du, wie man Graphen zu <span class="term">f(x) = mx + b</span> zeichnet, den Term am Graphen abliest, Funktionswerte berechnet und die Punktprobe macht.</p>
     <div class="inhalt-links">
       <a class="knopf" href="#erklaerung">Erklärung</a>
       <a class="knopf" href="#beispiele">Beispiele</a>
@@ -73,6 +73,21 @@
           <p><span class="term">f(x) = 3</span></p>
         </div>
       </div>
+      <h2>Funktionswerte berechnen</h2>
+      <div class="karte">
+        <p>Setzt du für x eine Zahl ein, bekommst du den <strong>Funktionswert</strong>. Man schreibt zum Beispiel f(3) und liest „f von 3“.</p>
+        <p class="gleichung">f(x) <span>=</span> 2x − 1</p>
+        <p class="gleichung">f(3) <span>=</span> 2 · 3 − 1 <span>=</span> 6 − 1 <span>=</span> <strong>5</strong></p>
+        <p>Der Punkt <strong>(3 | 5)</strong> liegt also auf dem Graphen. Bei negativen Zahlen helfen Klammern: f(−2) = 2 · (−2) − 1 = −4 − 1 = −5</p>
+      </div>
+      <h2>Die Punktprobe</h2>
+      <div class="karte">
+        <p>Mit der <strong>Punktprobe</strong> prüfst du, ob ein Punkt auf dem Graphen liegt, ohne zu zeichnen:</p>
+        <ol>
+          <li>Setze die <strong>x-Koordinate</strong> des Punktes in die Funktion ein.</li>
+          <li>Vergleiche das Ergebnis mit der <strong>y-Koordinate</strong>. Sind beide gleich, liegt der Punkt auf dem Graphen.</li>
+        </ol>
+      </div>
       <div class="karte merke abstand">
         <h3>Merke</h3>
         <ul>
@@ -80,6 +95,7 @@
           <li><strong>m</strong> bestimmst du mit einem <strong>Steigungsdreieck</strong>: Schritte nach oben (oder unten) geteilt durch Schritte nach rechts.</li>
           <li>Steht vor dem x keine Zahl, ist m = 1 oder bei −x ist m = −1.</li>
           <li>Fehlt die Zahl ohne x, ist b = 0. Die Gerade geht dann durch den Ursprung.</li>
+          <li><strong>Punktprobe:</strong> Setze x ein. Kommt y heraus, liegt der Punkt auf dem Graphen.</li>
         </ul>
       </div>
     </section>
@@ -108,6 +124,21 @@
           </div>
           <div class="graph" data-m="-2" data-b="3" data-dreieck="0,1" data-punkt="0,3"></div>
         </div>
+      <h2>Beispiel: Punktprobe</h2>
+      <div class="beispiele">
+        <div class="karte">
+          <h3>Liegt P(2 | 1) auf dem Graphen?</h3>
+          <p><span class="term">f(x) = −3x + 7</span></p>
+          <p class="gleichung">f(2) <span>=</span> −3 · 2 + 7 <span>=</span> −6 + 7 <span>=</span> 1</p>
+          <p>Es kommt 1 heraus, die y-Koordinate von P ist auch 1. <strong>P liegt auf dem Graphen.</strong></p>
+        </div>
+        <div class="karte">
+          <h3>Liegt Q(−1 | 5) auf dem Graphen?</h3>
+          <p><span class="term">f(x) = −3x + 7</span></p>
+          <p class="gleichung">f(−1) <span>=</span> −3 · (−1) + 7 <span>=</span> 3 + 7 <span>=</span> 10</p>
+          <p>Es kommt 10 heraus, Q hat aber die y-Koordinate 5. <strong>Q liegt nicht auf dem Graphen.</strong></p>
+        </div>
+      </div>
       <h2>Achtung: Typische Fehler</h2>
       <div class="beispiele">
         <div class="karte">
@@ -125,6 +156,10 @@
         <div class="karte">
           <h3>Reihenfolge im Term</h3>
           <p>Bei <span class="term">f(x) = 3 − 2x</span> ist <strong>m = −2</strong> und b = 3. Die Steigung ist immer die Zahl <strong>vor dem x</strong>, mit Vorzeichen.</p>
+        </div>
+        <div class="karte">
+          <h3>Vorzeichen beim Einsetzen</h3>
+          <p>Setze negative Zahlen in Klammern: Bei f(x) = −2x ist f(−3) = −2 · (−3) = <strong>6</strong>, nicht −6.</p>
         </div>
       </div>
     </section>
@@ -151,6 +186,14 @@
       <div class="karte">
         <h3>Übung 5: Aussagen prüfen</h3>
         <div id="aussagen"></div>
+      </div>
+      <div class="karte">
+        <h3>Übung 6: Funktionswerte berechnen</h3>
+        <div id="funktionswerte"></div>
+      </div>
+      <div class="karte">
+        <h3>Übung 7: Punktprobe</h3>
+        <div id="punktprobe"></div>
       </div>
     </section>
     <noscript>

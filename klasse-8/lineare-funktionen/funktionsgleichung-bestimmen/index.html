@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Funktionsgleichung bestimmen – Klasse 8</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../../../css/style.css">
+  <script src="../../../js/struktur.js" defer></script>
+  <script src="../../../js/script.js" defer></script>
+  <script src="../../../js/koordinaten.js" defer></script>
+  <script src="uebungen.js" defer></script>
+</head>
+<body data-pfad="klasse-8/lineare-funktionen/funktionsgleichung-bestimmen">
+  <nav id="pfad" aria-label="Pfad"></nav>
+  <main>
+    <h1>Funktionsgleichung bestimmen</h1>
+    <p class="einleitung">Hier lernst du, wie man die Funktionsgleichung <span class="term">f(x) = mx + b</span> aus Punkten bestimmt.</p>
+    <div class="inhalt-links">
+      <a class="knopf" href="#erklaerung">Erklärung</a>
+      <a class="knopf" href="#beispiele">Beispiele</a>
+      <a class="knopf" href="#uebungen">Übungen</a>
+    </div>
+
+    <section id="erklaerung">
+      <h2>Worum geht es?</h2>
+      <div class="karte">
+        <p>Für die Funktionsgleichung <span class="term">f(x) = mx + b</span> brauchst du die Steigung <strong>m</strong> und den y-Achsenabschnitt <strong>b</strong>. Oft kennst du nur einen Teil davon und einen oder zwei Punkte. Dann nutzt du: Liegt ein Punkt P(x | y) auf dem Graphen, gilt <strong>y = m · x + b</strong>.</p>
+      </div>
+
+      <h2>Fall 1: m und ein Punkt sind bekannt</h2>
+      <div class="karte">
+          <p>Gegeben: m = 2 und P(3 | 7). Gesucht ist b.</p>
+          <p>Setze m und die Koordinaten von P in y = m · x + b ein und löse nach b auf:</p>
+          <p class="gleichung">7 <span>=</span> 2 · 3 + b</p>
+          <p class="gleichung">7 <span>=</span> 6 + b <span>&nbsp;|&nbsp;− 6</span></p>
+          <p class="gleichung"><strong>b = 1</strong></p>
+          <p>Also: <span class="term">f(x) = 2x + 1</span></p>
+      </div>
+
+      <h2>Fall 2: b und ein Punkt sind bekannt</h2>
+      <div class="karte">
+          <p>Gegeben: b = −1 und P(2 | 5). Gesucht ist m.</p>
+          <p>Setze b und die Koordinaten von P ein und löse nach m auf:</p>
+          <p class="gleichung">5 <span>=</span> m · 2 − 1 <span>&nbsp;|&nbsp;+ 1</span></p>
+          <p class="gleichung">6 <span>=</span> m · 2 <span>&nbsp;|&nbsp;: 2</span></p>
+          <p class="gleichung"><strong>m = 3</strong></p>
+          <p>Also: <span class="term">f(x) = 3x − 1</span></p>
+      </div>
+
+      <h2>Fall 3: Zwei Punkte sind bekannt</h2>
+        <div class="karte mit-graph">
+          <div>
+          <p>Gegeben: P(1 | 1) und Q(3 | 5).</p>
+          <p><strong>1. Steigung:</strong> Das Steigungsdreieck zwischen den Punkten geht 3 − 1 = 2 nach rechts und 5 − 1 = 4 nach oben:</p>
+          <p class="gleichung">m <span>=</span> <span class="bruch" role="img" aria-label="5 − 1 durch 3 − 1"><span>5 − 1</span><span>3 − 1</span></span> <span>=</span> <span class="bruch" role="img" aria-label="4 durch 2"><span>4</span><span>2</span></span> <span>=</span> <strong>2</strong></p>
+          <p><strong>2. y-Achsenabschnitt:</strong> Jetzt kennst du m und einen Punkt. Weiter wie in Fall 1 mit P(1 | 1):</p>
+          <p class="gleichung">1 <span>=</span> 2 · 1 + b <span>&nbsp;|&nbsp;− 2</span></p>
+          <p class="gleichung"><strong>b = −1</strong></p>
+          <p>Also: <span class="term">f(x) = 2x − 1</span></p>
+          </div>
+          <div class="graph" data-m="2" data-b="-1" data-dreieck="1,2" data-punkt="1,1;3,5"></div>
+        </div>
+      <div class="karte merke abstand">
+        <h3>Merke</h3>
+        <ul>
+          <li>Ein Punkt P(x | y) liegt auf dem Graphen, wenn <strong>y = m · x + b</strong> gilt. Setze ein und löse nach der fehlenden Zahl auf.</li>
+          <li>Steigung aus zwei Punkten P(x₁ | y₁) und Q(x₂ | y₂):</li>
+        </ul>
+        <p class="gleichung">m <span>=</span> <span class="bruch" role="img" aria-label="y₂ − y₁ durch x₂ − x₁"><span>y₂ − y₁</span><span>x₂ − x₁</span></span></p>
+        <ul>
+          <li>Oben und unten muss die Reihenfolge gleich sein: zuerst Q, dann P.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="beispiele">
+      <h2>Beispiele</h2>
+      <div class="beispiele">
+        <div class="karte">
+          <h3>Mit negativen Zahlen</h3>
+          <p>P(−1 | 5) und Q(2 | −1)</p>
+          <p class="gleichung">m <span>=</span> <span class="bruch" role="img" aria-label="−1 − 5 durch 2 − (−1)"><span>−1 − 5</span><span>2 − (−1)</span></span> <span>=</span> <span class="bruch" role="img" aria-label="−6 durch 3"><span>−6</span><span>3</span></span> <span>=</span> −2</p>
+          <p class="gleichung">5 <span>=</span> −2 · (−1) + b</p>
+          <p class="gleichung">5 <span>=</span> 2 + b, also b = 3</p>
+          <p><span class="term">f(x) = −2x + 3</span></p>
+        </div>
+        <div class="karte">
+          <h3>Mit einem Bruch</h3>
+          <p>P(−2 | 1) und Q(4 | 4)</p>
+          <p class="gleichung">m <span>=</span> <span class="bruch" role="img" aria-label="4 − 1 durch 4 − (−2)"><span>4 − 1</span><span>4 − (−2)</span></span> <span>=</span> <span class="bruch" role="img" aria-label="3 durch 6"><span>3</span><span>6</span></span> <span>=</span> <span class="bruch" role="img" aria-label="1 durch 2"><span>1</span><span>2</span></span></p>
+          <p class="gleichung">1 <span>=</span> <span class="bruch" role="img" aria-label="1 durch 2"><span>1</span><span>2</span></span> · (−2) + b</p>
+          <p class="gleichung">1 <span>=</span> −1 + b, also b = 2</p>
+          <p><span class="term">f(x) = <span class="bruch" role="img" aria-label="1 durch 2"><span>1</span><span>2</span></span>x + 2</span></p>
+        </div>
+        <div class="karte">
+          <h3>Textaufgabe</h3>
+          <p>Eine Kerze ist 20 cm hoch. Nach 4 Stunden ist sie noch 14 cm hoch. Sie brennt gleichmäßig ab.</p>
+          <p>x: Zeit in Stunden, f(x): Höhe in cm. Am Anfang (x = 0) ist sie 20 cm hoch, also <strong>b = 20</strong>. Mit dem Punkt (4 | 14):</p>
+          <p class="gleichung">14 <span>=</span> m · 4 + 20 <span>&nbsp;|&nbsp;− 20</span></p>
+          <p class="gleichung">−6 <span>=</span> m · 4 <span>&nbsp;|&nbsp;: 4</span></p>
+          <p class="gleichung">m <span>=</span> −1,5</p>
+          <p><span class="term">f(x) = −1,5x + 20</span>. Die Kerze wird pro Stunde 1,5 cm kürzer.</p>
+        </div>
+      </div>
+      <h2>Achtung: Typische Fehler</h2>
+      <div class="beispiele">
+        <div class="karte">
+          <h3>Reihenfolge vertauscht</h3>
+          <p>Falsch: <span class="bruch" role="img" aria-label="9 − 3 durch 1 − 4"><span>9 − 3</span><span>1 − 4</span></span>. Oben wurde Q − P gerechnet, unten P − Q. Dann stimmt das Vorzeichen von m nicht.</p>
+        </div>
+        <div class="karte">
+          <h3>x und y verwechselt</h3>
+          <p>Im Punkt P(3 | 7) ist 3 die x-Koordinate und 7 die y-Koordinate. Also 7 = m · 3 + b und nicht 3 = m · 7 + b.</p>
+        </div>
+        <div class="karte">
+          <h3>Minus mal Minus</h3>
+          <p>Bei negativen Koordinaten Klammern setzen: −2 · (−1) = +2.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="uebungen">
+      <h2>Übungen</h2>
+      <p>Nach drei richtigen Lösungen kommst du in die nächste Stufe. Gibt es mehr als zwei Stufen, kannst du sie auch selbst wählen. Brüche schreibst du mit Schrägstrich, zum Beispiel 1/2. Ein Minuszeichen tippst du mit ein.</p>
+      <div class="karte">
+        <h3>Übung 1: Aus m und einem Punkt</h3>
+        <div id="mpunkt"></div>
+      </div>
+      <div class="karte">
+        <h3>Übung 2: Aus b und einem Punkt</h3>
+        <div id="bpunkt"></div>
+      </div>
+      <div class="karte">
+        <h3>Übung 3: Aus zwei Punkten</h3>
+        <div id="zweipunkte"></div>
+      </div>
+      <div class="karte">
+        <h3>Übung 4: Textaufgaben</h3>
+        <div id="text"></div>
+      </div>
+    </section>
+    <noscript>
+      <p>Bitte aktiviere JavaScript, damit Navigation und Übungen funktionieren.</p>
+      <p><a href="../../../impressum/index.html">Impressum</a> · <a href="../../../datenschutz/index.html">Datenschutz</a></p>
+    </noscript>
+  </main>
+</body>
+</html>

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Funktionsgleichungen aufstellen – Klasse 9</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../../../css/style.css">
+  <script src="../../../js/struktur.js" defer></script>
+  <script src="../../../js/script.js" defer></script>
+  <script src="../../../js/koordinaten.js" defer></script>
+  <script src="uebungen.js" defer></script>
+</head>
+<body data-pfad="klasse-9/quadratische-funktionen/funktionsgleichung-aufstellen">
+  <nav id="pfad" aria-label="Pfad"></nav>
+  <main>
+    <h1>Funktionsgleichungen aufstellen</h1>
+    <p class="einleitung">Hier lernst du, wie man die Gleichung einer Parabel aus Angaben wie Scheitelpunkt, Punkten oder einer Beschreibung bestimmt.</p>
+    <div class="inhalt-links">
+      <a class="knopf" href="#erklaerung">Erklärung</a>
+      <a class="knopf" href="#beispiele">Beispiele</a>
+      <a class="knopf" href="#uebungen">Übungen</a>
+    </div>
+
+    <section id="erklaerung">
+      <h2>Welche Form passt?</h2>
+      <div class="karte">
+        <ul>
+          <li>Kennst du den <strong>Scheitelpunkt</strong>, beginne mit der <strong>Scheitelpunktform</strong> <span class="term">f(x) = a(x − d)² + e</span>. Dann fehlt höchstens noch a.</li>
+          <li>Kennst du <strong>keinen Scheitelpunkt</strong>, aber mehrere Punkte, beginne mit der <strong>Normalform</strong> <span class="term">f(x) = x² + px + q</span> und setze die Punkte ein.</li>
+          <li>Ein Punkt P(x | y) liegt auf dem Graphen, wenn <strong>f(x) = y</strong> gilt. Das ist die wichtigste Idee beim Aufstellen.</li>
+        </ul>
+      </div>
+
+      <h2>Fall 1: Die Verschiebung ist beschrieben</h2>
+        <div class="karte mit-graph">
+          <div>
+          <p>„Die Normalparabel wird mit dem Faktor 2 gestreckt, an der x-Achse gespiegelt und dann um 1 nach rechts und um 3 nach oben verschoben.“</p>
+          <ul>
+            <li>gestreckt mit Faktor 2 und gespiegelt: a = −2</li>
+            <li>1 nach rechts: d = 1</li>
+            <li>3 nach oben: e = 3</li>
+          </ul>
+          <p><span class="term">f(x) = −2(x − 1)² + 3</span></p>
+          </div>
+          <div class="parabeln" data-a="-2,1,3" data-normal data-punkt="1,3"></div>
+        </div>
+      <h2>Fall 2: Scheitelpunkt und ein weiterer Punkt</h2>
+        <div class="karte mit-graph">
+          <div>
+          <p>Die Parabel hat den Scheitelpunkt S(2 | −1) und geht durch P(4 | 7).</p>
+          <p>Setze S in die Scheitelpunktform ein: f(x) = a(x − 2)² − 1. Setze dann P ein:</p>
+          <p class="gleichung">7 <span>=</span> a · (4 − 2)² − 1</p>
+          <p class="gleichung">7 <span>=</span> 4a − 1 <span>&nbsp;|&nbsp;+ 1</span></p>
+          <p class="gleichung">8 <span>=</span> 4a <span>&nbsp;|&nbsp;: 4</span></p>
+          <p class="gleichung">a <span>=</span> 2</p>
+          <p><span class="term">f(x) = 2(x − 2)² − 1</span></p>
+          </div>
+          <div class="parabeln" data-a="2,2,-1" data-punkt="2,-1;4,7" data-max="7"></div>
+        </div>
+      <h2>Fall 3: Normalparabel durch zwei Punkte</h2>
+      <div class="karte">
+          <p>Eine verschobene Normalparabel f(x) = x² + px + q geht durch P(1 | 2) und Q(3 | 6). Setze beide Punkte ein. So entsteht ein <strong>lineares Gleichungssystem</strong>:</p>
+          <p class="gleichung">I: 1² + p · 1 + q <span>=</span> 2 &nbsp;→&nbsp; p + q = 1</p>
+          <p class="gleichung">II: 3² + p · 3 + q <span>=</span> 6 &nbsp;→&nbsp; 3p + q = −3</p>
+          <p>Ziehe I von II ab, dann fällt q weg:</p>
+          <p class="gleichung">2p <span>=</span> −4 <span>&nbsp;|&nbsp;: 2</span></p>
+          <p class="gleichung">p <span>=</span> −2</p>
+          <p>Setze p in I ein: −2 + q = 1, also q = 3.</p>
+          <p><span class="term">f(x) = x² − 2x + 3</span></p>
+      </div>
+
+      <h2>Fall 4: Nullstellen sind bekannt</h2>
+        <div class="karte mit-graph">
+          <div>
+          <p>Eine Normalparabel hat die Nullstellen x = 1 und x = 5.</p>
+          <p>Eine Parabel ist symmetrisch. Der Scheitelpunkt liegt deshalb genau in der <strong>Mitte</strong> zwischen den Nullstellen: d = (1 + 5) : 2 = 3.</p>
+          <p>Setze eine Nullstelle in f(x) = (x − 3)² + e ein:</p>
+          <p class="gleichung">0 <span>=</span> (1 − 3)² + e</p>
+          <p class="gleichung">0 <span>=</span> 4 + e, also e = −4</p>
+          <p><span class="term">f(x) = (x − 3)² − 4</span></p>
+          </div>
+          <div class="parabeln" data-a="1,3,-4" data-punkt="1,0;5,0;3,-4"></div>
+        </div>
+      <div class="karte merke abstand">
+        <h3>Merke</h3>
+        <ul>
+          <li>Scheitelpunkt bekannt: In f(x) = a(x − d)² + e einsetzen, dann mit einem Punkt a bestimmen.</li>
+          <li>Zwei Punkte einer Normalparabel: In f(x) = x² + px + q einsetzen und das Gleichungssystem lösen.</li>
+          <li>Zwei Punkte mit gleichem y-Wert, zum Beispiel Nullstellen: Der Scheitelpunkt liegt in der Mitte.</li>
+          <li>Probe: Setze alle gegebenen Punkte in deine Funktion ein.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="beispiele">
+      <h2>Beispiele aus dem Alltag</h2>
+      <div class="beispiele">
+        <div class="karte">
+          <h3>Torbogen</h3>
+          <p>Ein Torbogen hat die Form einer Parabel. Er ist unten 4 m breit und 3 m hoch.</p>
+          <p>Lege den Ursprung in die Mitte am Boden. Dann ist der höchste Punkt S(0 | 3), und ein Fußpunkt ist (2 | 0):</p>
+          <p class="gleichung">0 <span>=</span> a · 2² + 3</p>
+          <p class="gleichung">0 <span>=</span> 4a + 3, also a = −0,75</p>
+          <p><span class="term">f(x) = −0,75x² + 3</span></p>
+        </div>
+        <div class="karte">
+          <h3>Ballwurf</h3>
+          <p>Ein Ball fliegt auf einer Parabelbahn. Er erreicht nach 5 m Weite seine größte Höhe von 4 m. Abgeworfen wird er in 1,5 m Höhe.</p>
+          <p>Höchster Punkt S(5 | 4), Abwurfpunkt (0 | 1,5):</p>
+          <p class="gleichung">1,5 <span>=</span> a · (0 − 5)² + 4</p>
+          <p class="gleichung">1,5 <span>=</span> 25a + 4, also a = −0,1</p>
+          <p><span class="term">f(x) = −0,1(x − 5)² + 4</span></p>
+        </div>
+      </div>
+      <h2>Achtung: Typische Fehler</h2>
+      <div class="beispiele">
+        <div class="karte">
+          <h3>Vorzeichen im Scheitelpunkt</h3>
+          <p>S(−2 | 5) ergibt (x <strong>+</strong> 2)² + 5.</p>
+        </div>
+        <div class="karte">
+          <h3>Quadrat vergessen</h3>
+          <p>Beim Einsetzen von P(4 | 7) in a(x − 2)² − 1 wird (4 − 2) quadriert: 7 = a · <strong>4</strong> − 1.</p>
+        </div>
+        <div class="karte">
+          <h3>Probe vergessen</h3>
+          <p>Setze am Ende alle gegebenen Punkte ein. So findest du Rechenfehler sofort.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="uebungen">
+      <h2>Übungen</h2>
+      <p>Nach drei richtigen Lösungen kommst du in die nächste Stufe. Gibt es mehr als zwei Stufen, kannst du sie auch selbst wählen. Du kannst die Funktion in Scheitelpunktform oder in Normalform eintippen, zum Beispiel 2(x-1)^2+3 oder x^2-4x+7. Kommazahlen mit Komma.</p>
+      <div class="karte">
+        <h3>Übung 1: Aus einer Beschreibung</h3>
+        <div id="beschreibung"></div>
+      </div>
+      <div class="karte">
+        <h3>Übung 2: Aus Scheitelpunkt und Punkt</h3>
+        <div id="scheitelpunkt"></div>
+      </div>
+      <div class="karte">
+        <h3>Übung 3: Normalparabel durch zwei Punkte</h3>
+        <div id="zweipunkte"></div>
+      </div>
+      <div class="karte">
+        <h3>Übung 4: Aus den Nullstellen</h3>
+        <div id="nullstellen"></div>
+      </div>
+      <div class="karte">
+        <h3>Übung 5: Textaufgaben</h3>
+        <div id="text"></div>
+      </div>
+    </section>
+    <noscript>
+      <p>Bitte aktiviere JavaScript, damit Navigation und Übungen funktionieren.</p>
+      <p><a href="../../../impressum/index.html">Impressum</a> · <a href="../../../datenschutz/index.html">Datenschutz</a></p>
+    </noscript>
+  </main>
+</body>
+</html>

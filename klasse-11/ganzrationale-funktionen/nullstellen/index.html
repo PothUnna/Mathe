@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Nullstellen mit der Linearfaktorzerlegung – Klasse 11</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../../../css/style.css">
+  <script src="../../../js/struktur.js" defer></script>
+  <script src="../../../js/script.js" defer></script>
+  <script src="../../../js/koordinaten.js" defer></script>
+  <script src="uebungen.js" defer></script>
+</head>
+<body data-pfad="klasse-11/ganzrationale-funktionen/nullstellen">
+  <nav id="pfad" aria-label="Pfad"></nav>
+  <main>
+    <h1>Nullstellen mit der Linearfaktorzerlegung</h1>
+    <p class="einleitung">Hier lernst du, wie man Nullstellen ganzrationaler Funktionen abliest und berechnet, wenn der Term als Produkt dasteht oder man ihn in ein Produkt verwandeln kann.</p>
+    <div class="inhalt-links">
+      <a class="knopf" href="#erklaerung">Erklärung</a>
+      <a class="knopf" href="#beispiele">Beispiele</a>
+      <a class="knopf" href="#uebungen">Übungen</a>
+    </div>
+
+    <section id="erklaerung">
+      <h2>Satz vom Nullprodukt</h2>
+      <div class="karte">
+        <p>Ein Produkt ist genau dann 0, wenn mindestens ein Faktor 0 ist. Deshalb sind Nullstellen leicht zu finden, wenn der Term ein Produkt ist:</p>
+        <p class="gleichung term-gross"><span class="term">x · (x − 3) = 0</span></p>
+        <p>Entweder ist x = 0 oder x − 3 = 0, also x = 3.</p>
+      </div>
+      <h2>Linearfaktordarstellung</h2>
+      <div class="karte mit-graph">
+        <div>
+          <p>Der Term <span class="term">f(x) = 0,5(x + 2)(x − 1)(x − 3)</span> ist ein Produkt aus einer Zahl und Klammern der Form (x − Zahl). Solche Klammern heißen <strong>Linearfaktoren</strong>.</p>
+          <p>Jeder Linearfaktor liefert eine Nullstelle:</p>
+          <ul>
+            <li>x + 2 = 0, also x = −2</li>
+            <li>x − 1 = 0, also x = 1</li>
+            <li>x − 3 = 0, also x = 3</li>
+          </ul>
+          <p>Allgemein: f(x) = a(x − x<sub>1</sub>)(x − x<sub>2</sub>) · … hat die Nullstellen x<sub>1</sub>, x<sub>2</sub>, … <strong>Vorsicht:</strong> Das Vorzeichen in der Klammer ist umgekehrt.</p>
+        </div>
+        <div class="ganzrational" data-f="0,5(x+2)(x-1)(x-3)" data-punkte="-2,0;1,0;3,0" data-beschreibung="Graph mit den Nullstellen −2, 1 und 3"></div>
+      </div>
+      <h2>Ausklammern</h2>
+      <div class="karte">
+        <p>Steht der Term ausmultipliziert da, verwandelst du ihn in ein Produkt. Hat jeder Summand ein x, klammerst du die höchste gemeinsame Potenz von x aus:</p>
+        <p><span class="term">f(x) = x<sup>3</sup> − 4x = x(x<sup>2</sup> − 4) = x(x − 2)(x + 2)</span></p>
+        <p>Die Klammer x<sup>2</sup> − 4 wurde mit der dritten binomischen Formel zerlegt. Nullstellen: 0, 2 und −2.</p>
+        <p><span class="term">f(x) = x<sup>3</sup> − x<sup>2</sup> − 6x = x(x<sup>2</sup> − x − 6)</span></p>
+        <p>x = 0 oder x<sup>2</sup> − x − 6 = 0. Mit der pq-Formel: x = 0,5 ± √(0,25 + 6) = 0,5 ± 2,5, also x = 3 oder x = −2.</p>
+        <p>Linearfaktordarstellung: <span class="term">f(x) = x(x − 3)(x + 2)</span></p>
+      </div>
+      <h2>Schneiden oder berühren?</h2>
+      <div class="karte mit-graph">
+        <div>
+          <p>Bei <span class="term">f(x) = 0,5(x − 1)<sup>2</sup>(x + 2)</span> kommt der Faktor (x − 1) zweimal vor. x = 1 heißt <strong>doppelte Nullstelle</strong>.</p>
+          <ul>
+            <li>Bei einer <strong>einfachen</strong> Nullstelle (hier −2) <strong>schneidet</strong> der Graph die x-Achse. Das Vorzeichen von f wechselt.</li>
+            <li>Bei einer <strong>doppelten</strong> Nullstelle (hier 1) <strong>berührt</strong> der Graph die x-Achse nur. Das Vorzeichen wechselt nicht, denn ein Quadrat ist nie negativ.</li>
+          </ul>
+        </div>
+        <div class="ganzrational" data-f="0,5(x-1)^2(x+2)" data-punkte="-2,0;1,0" data-beschreibung="Graph mit einfacher Nullstelle −2 und doppelter Nullstelle 1"></div>
+      </div>
+      <div class="karte merke abstand">
+        <h3>Merke</h3>
+        <ul>
+          <li><strong>Satz vom Nullprodukt:</strong> Ein Produkt ist 0, wenn ein Faktor 0 ist.</li>
+          <li>Aus f(x) = a(x − x<sub>1</sub>)(x − x<sub>2</sub>) · … liest du die Nullstellen x<sub>1</sub>, x<sub>2</sub>, … ab.</li>
+          <li>Ausmultiplizierte Terme: x ausklammern, dann die Klammer mit der binomischen Formel oder der pq-Formel lösen.</li>
+          <li>Kommt ein Faktor quadratisch vor, berührt der Graph die x-Achse dort. Sonst schneidet er sie.</li>
+          <li>Eine Funktion vom Grad n hat höchstens n Nullstellen.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="beispiele">
+      <h2>Beispiele</h2>
+      <div class="beispiele">
+        <div class="karte">
+          <h3>Zahl vor dem x in der Klammer</h3>
+          <p><span class="term">f(x) = x<sup>2</sup>(2x − 1)</span></p>
+          <p>x<sup>2</sup> = 0 ergibt x = 0 (doppelt). 2x − 1 = 0 ergibt x = 0,5.</p>
+        </div>
+        <div class="karte">
+          <h3>x² ausklammern</h3>
+          <p><span class="term">f(x) = x<sup>4</sup> − 9x<sup>2</sup></span></p>
+          <p><span class="term">= x<sup>2</sup>(x<sup>2</sup> − 9) = x<sup>2</sup>(x − 3)(x + 3)</span></p>
+          <p>Nullstellen: 0 (doppelt), 3 und −3.</p>
+        </div>
+        <div class="karte">
+          <h3>Klammer ohne Lösung</h3>
+          <p><span class="term">f(x) = x<sup>3</sup> + 4x = x(x<sup>2</sup> + 4)</span></p>
+          <p>x<sup>2</sup> + 4 ist immer mindestens 4, also nie 0. Die einzige Nullstelle ist x = 0.</p>
+        </div>
+        <div class="karte">
+          <h3>Term aus Nullstellen</h3>
+          <p>Gesucht: Grad 3, Nullstellen −1 und 2, wobei der Graph bei 2 die x-Achse berührt, und f(0) = 4.</p>
+          <p>Ansatz: f(x) = a(x + 1)(x − 2)<sup>2</sup>. Mit f(0) = a · 1 · 4 = 4 folgt a = 1.</p>
+          <p><span class="term">f(x) = (x + 1)(x − 2)<sup>2</sup></span></p>
+        </div>
+      </div>
+      <h2>Achtung: Typische Fehler</h2>
+      <div class="beispiele">
+        <div class="karte">
+          <h3>Durch x teilen</h3>
+          <p>Wer bei x<sup>3</sup> = 4x durch x teilt, erhält nur x<sup>2</sup> = 4 und verliert die Lösung x = 0. Klammere lieber aus: x(x<sup>2</sup> − 4) = 0.</p>
+        </div>
+        <div class="karte">
+          <h3>Vorzeichen</h3>
+          <p>Der Faktor (x + 3) wird 0 für x = −3, nicht für x = 3.</p>
+        </div>
+        <div class="karte">
+          <h3>Zahl vor dem x</h3>
+          <p>(2x − 1) wird 0 für x = 0,5, nicht für x = 1. Löse immer die Gleichung 2x − 1 = 0.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="uebungen">
+      <h2>Übungen</h2>
+      <p>Nach drei richtigen Lösungen kommst du in die nächste Stufe. Gibt es mehr als zwei Stufen, kannst du sie auch selbst wählen. Mehrere Nullstellen trennst du mit Semikolon, zum Beispiel -2; 0; 3. Terme tippst du zum Beispiel so: 2x(x-1)(x+3)^2.</p>
+      <div class="karte">
+        <h3>Übung 1: Nullstellen ablesen</h3>
+        <div id="ablesen"></div>
+      </div>
+      <div class="karte">
+        <h3>Übung 2: Nullstellen berechnen</h3>
+        <div id="berechnen"></div>
+      </div>
+      <div class="karte">
+        <h3>Übung 3: Schneiden oder berühren?</h3>
+        <div id="vielfachheit"></div>
+      </div>
+      <div class="karte">
+        <h3>Übung 4: Funktionsterm aufstellen</h3>
+        <div id="aufstellen"></div>
+      </div>
+      <div class="karte">
+        <h3>Übung 5: Graph und Term zuordnen</h3>
+        <div id="zuordnen"></div>
+      </div>
+    </section>
+    <noscript>
+      <p>Bitte aktiviere JavaScript, damit Navigation und Übungen funktionieren.</p>
+      <p><a href="../../../impressum/index.html">Impressum</a> · <a href="../../../datenschutz/index.html">Datenschutz</a></p>
+    </noscript>
+  </main>
+</body>
+</html>

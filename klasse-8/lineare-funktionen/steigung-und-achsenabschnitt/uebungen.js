@@ -1,4 +1,4 @@
-/* Seite "Steigung und y-Achsenabschnitt" */
+/* Seite "Lineare Funktionen" */
 "use strict";
 
 const ZWEI_STUFEN = 3;           // nach 3 richtigen Lösungen Stufe 2
@@ -191,7 +191,7 @@ uebung("ablesen", (stufe) => {
       eingabe.setzen(m, b);
       k.punkt(0, b.z);
       dreieckAb(k, m, b);
-      return ["b = ", ratBild(b), " und m = ", ratBild(m), ...(m.n > 1 ? [` = ${dezimalText(m)}`] : []), `, also f(x) = ${termText(m, b)}`];
+      return ["b = ", ratBild(b), " und m = ", ratBild(m), ...(m.n > 1 ? [` = ${ratDezimalText(m)}`] : []), `, also f(x) = ${termText(m, b)}`];
     }
   };
 }, DREI_STUFEN);
@@ -273,3 +273,138 @@ uebung("aussagen", (stufe) => {
     }
   };
 }, ZWEI_STUFEN);
+
+/* ---------- Funktionswerte und Punktprobe ---------- */
+// Zahl im Term mit Klammern, wenn sie negativ ist: 3 · (−2)
+const eingesetzt = (r) => (r.z < 0 ? `(${ratText(r)})` : ratText(r));
+// m · x + b als Text, z. B. "−1 · x + 3"
+const mxb = (m, b) => `${ratText(m)} · x ${b.z < 0 ? "−" : "+"} ${ratText(rat(Math.abs(b.z), b.n))}`;
+const punktText = (x, y) => `(${ratText(x)} | ${ratText(y)})`;
+// Zufällige x-Stelle: bei Brüchen als Steigung ein Vielfaches des Nenners, damit es aufgeht
+function stelle(m, negativ) {
+  let x;
+  do { x = m.n * zufall(negativ ? -4 : 1, 4); } while (x === 0 || Math.abs(x) > 8);
+  return rat(x);
+}
+// Typische Fehler beim Einsetzen erkennen
+function funktionswertTipp(e, m, b, x) {
+  const ohneVorzeichen = fVon(m, b, rat(Math.abs(x.z), x.n));
+  if (x.z < 0 && ratGleich(e, ohneVorzeichen)) return `Achte auf das Vorzeichen von x. Setze x in Klammern ein: ${ratText(m)} · ${eingesetzt(x)}.`;
+  if (ratGleich(e, ratMal(m, x))) return "Du hast b vergessen. Addiere am Ende noch b.";
+  if (ratGleich(e, ratPlus(m, ratPlus(x, b)))) return "Zwischen m und x steht ein Malpunkt: m · x + b.";
+  return `Setze x = ${ratText(x)} ein: ${ratText(m)} · ${eingesetzt(x)} ${b.z < 0 ? "−" : "+"} ${ratText(rat(Math.abs(b.z), b.n))}. Rechne Punkt vor Strich.`;
+}
+const rechenweg = (m, b, x) => `f(${ratText(x)}) = ${m.z === 0 ? "" : `${ratText(m)} · ${eingesetzt(x)} `}${b.z < 0 ? "−" : "+"} ${ratText(rat(Math.abs(b.z), b.n))} = ${ratText(fVon(m, b, x))}`;
+
+/* Übung 6: Funktionswerte. Stufe 1: positive Zahlen. Stufe 2: auch negative Zahlen.
+   Stufe 3: Wertetabelle, auch Brüche als Steigung. */
+uebung("funktionswerte", (stufe) => {
+  const m = stufe === 1 ? rat(zufall(1, 5)) : stufe === 2 ? rat(zufall(1, 5) * vorzeichen()) : wahl([ganzeSteigung, bruchSteigung])();
+  const b = rat(stufe === 1 ? zufall(1, 9) : zufall(-9, 9) || 4);
+  if (stufe < 3) {
+    const x = stufe === 1 ? rat(zufall(1, 9)) : stelle(m, true);
+    const feld = ratEingabe(`f(${ratText(x)})`);
+    return {
+      schluessel: kennung(m, b) + ratText(x),
+      inhalt: [absatz("Berechne den Funktionswert."), el("p", { class: "term-gross" }, termBild(m, b)),
+        el("div", { class: "werte" }, el("span", {}, `f(${ratText(x)}) =`, feld.element))],
+      pruefe() {
+        const e = feld.lesen();
+        if (!e) return { art: "offen", text: "Trage eine Zahl ein." };
+        if (ratGleich(e, fVon(m, b, x))) return { art: "richtig", text: "Richtig!" };
+        return { art: "falsch", text: funktionswertTipp(e, m, b, x) };
+      },
+      loese() { feld.setzen(fVon(m, b, x)); return [rechenweg(m, b, x)]; }
+    };
+  }
+  // Wertetabelle mit vier Stellen
+  let xs;
+  do { xs = [stelle(m, true), stelle(m, true), stelle(m, true), rat(0)]; } while (new Set(xs.map(ratText)).size < 4);
+  xs.sort((p, q) => ratWert(p) - ratWert(q));
+  const felder = xs.map((x) => ratEingabe(`f(${ratText(x)})`));
+  return {
+    schluessel: kennung(m, b),
+    inhalt: [absatz("Fülle die Wertetabelle aus."), el("p", { class: "term-gross" }, termBild(m, b)),
+      el("div", { class: "tabelle" }, el("table", { class: "wertetabelle" },
+        el("tr", {}, el("th", { scope: "row" }, "x"), ...xs.map((x) => el("td", {}, ratText(x)))),
+        el("tr", {}, el("th", { scope: "row" }, "f(x)"), ...felder.map((f) => el("td", {}, f.element)))))],
+    pruefe() {
+      const werte = felder.map((f) => f.lesen());
+      if (werte.some((w) => !w)) return { art: "offen", text: "Fülle alle Felder mit Zahlen aus." };
+      const falsch = xs.findIndex((x, i) => !ratGleich(werte[i], fVon(m, b, x)));
+      if (falsch < 0) return { art: "richtig", text: "Richtig!" };
+      const anzahl = xs.filter((x, i) => ratGleich(werte[i], fVon(m, b, x))).length;
+      return { art: "falsch", text: `${anzahl} von 4 Werten stimmen. Prüfe f(${ratText(xs[falsch])}): ` + funktionswertTipp(werte[falsch], m, b, xs[falsch]) };
+    },
+    loese() {
+      felder.forEach((f, i) => f.setzen(fVon(m, b, xs[i])));
+      return xs.flatMap((x, i) => [i ? " ;  " : "", rechenweg(m, b, x)]);
+    }
+  };
+}, DREI_STUFEN);
+
+/* Übung 7: Punktprobe. Stufe 1: ganze Zahlen. Stufe 2: auch Brüche als Steigung.
+   Stufe 3: fehlende Koordinate bestimmen. */
+uebung("punktprobe", (stufe) => {
+  const m = stufe === 2 ? wahl([ganzeSteigung, bruchSteigung])() : rat(zufall(1, 4) * vorzeichen());
+  const b = rat(zufall(-6, 6) || 2);
+  const x = stelle(m, true);
+  const y = fVon(m, b, x);
+  const umgestellt = Math.random() < 0.3;
+  if (stufe === 3) {
+    const fehltY = Math.random() < 0.5;
+    const feld = ratEingabe(fehltY ? "y-Koordinate" : "x-Koordinate");
+    return {
+      schluessel: kennung(m, b) + ratText(x),
+      inhalt: [
+        absatz("Ergänze die fehlende Koordinate so, dass der Punkt auf dem Graphen liegt."),
+        el("p", { class: "term-gross" }, termBild(m, b, umgestellt)),
+        el("div", { class: "werte" }, el("span", {}, "P(", ...(fehltY ? [ratText(x), " |", feld.element] : [feld.element, "| ", ratText(y)]), ")"))
+      ],
+      pruefe() {
+        const e = feld.lesen();
+        if (!e) return { art: "offen", text: "Trage eine Zahl ein." };
+        if (fehltY ? ratGleich(e, y) : ratGleich(e, x)) return { art: "richtig", text: "Richtig!" };
+        if (fehltY) return { art: "falsch", text: funktionswertTipp(e, m, b, x) };
+        if (ratGleich(fVon(m, b, e), y)) return { art: "richtig", text: "Richtig!" };
+        return { art: "falsch", text: `Setze ${ratText(y)} für f(x) ein: ${ratText(y)} = ${mxb(m, b)}. Löse diese Gleichung nach x auf.` };
+      },
+      loese() {
+        feld.setzen(fehltY ? y : x);
+        return fehltY ? [rechenweg(m, b, x), `, also P${punktText(x, y)}.`]
+          : [`${ratText(y)} = ${mxb(m, b)} ergibt x = ${ratText(x)}. Probe: ${rechenweg(m, b, x)}.`];
+      }
+    };
+  }
+  // Etwa die Hälfte der Punkte liegt nicht auf dem Graphen.
+  const liegt = Math.random() < 0.5;
+  const py = liegt ? y : ratPlus(y, rat(wahl([-3, -2, -1, 1, 2, 3])));
+  const feld = ratEingabe(`f(${ratText(x)})`);
+  const antwort = wahlKnoepfe([{ wert: true, text: "liegt auf dem Graphen" }, { wert: false, text: "liegt nicht auf dem Graphen" }]);
+  return {
+    schluessel: kennung(m, b) + ratText(x),
+    inhalt: [
+      absatz("Mache die Punktprobe. Berechne den Funktionswert und entscheide."),
+      el("p", { class: "term-gross" }, termBild(m, b, umgestellt)),
+      el("p", { class: "term-gross punkt-zeile" }, "Punkt P", punktText(x, py)),
+      el("div", { class: "werte" }, el("span", {}, `f(${ratText(x)}) =`, feld.element)),
+      el("div", { class: "zeilen" }, el("div", { class: "vergleichszeile" }, "P", antwort.element))
+    ],
+    pruefe() {
+      const e = feld.lesen();
+      if (!e || antwort.wert() === null) return { art: "offen", text: "Berechne den Funktionswert und wähle eine Antwort." };
+      if (!ratGleich(e, y)) {
+        if (ratGleich(e, fVon(m, b, py))) return { art: "falsch", text: "Du hast die y-Koordinate eingesetzt. Setze die x-Koordinate ein." };
+        return { art: "falsch", text: "Der Funktionswert stimmt noch nicht. " + funktionswertTipp(e, m, b, x) };
+      }
+      if (antwort.wert() !== liegt) return { art: "falsch", text: `Der Funktionswert stimmt. Vergleiche ihn mit der y-Koordinate von P: ${ratText(py)}.` };
+      return { art: "richtig", text: "Richtig!" };
+    },
+    loese() {
+      feld.setzen(y);
+      antwort.setzen(liegt);
+      return [rechenweg(m, b, x), liegt ? `. Das ist die y-Koordinate von P, also liegt P auf dem Graphen.`
+        : `. P hat aber die y-Koordinate ${ratText(py)}, also liegt P nicht auf dem Graphen.`];
+    }
+  };
+}, DREI_STUFEN);

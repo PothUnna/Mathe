@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Transformationen – Klasse 11</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../../../css/style.css">
+  <script src="../../../js/struktur.js" defer></script>
+  <script src="../../../js/script.js" defer></script>
+  <script src="../../../js/koordinaten.js" defer></script>
+  <script src="uebungen.js" defer></script>
+</head>
+<body data-pfad="klasse-11/funktionen/transformationen">
+  <nav id="pfad" aria-label="Pfad"></nav>
+  <main>
+    <h1>Transformationen</h1>
+    <p class="einleitung">Hier lernst du, wie man den Graphen einer Funktion verschiebt, streckt und spiegelt, und wie man das am Funktionsterm erkennt.</p>
+    <div class="inhalt-links">
+      <a class="knopf" href="#erklaerung">Erklärung</a>
+      <a class="knopf" href="#beispiele">Beispiele</a>
+      <a class="knopf" href="#uebungen">Übungen</a>
+    </div>
+
+    <section id="erklaerung">
+      <h2>Die Idee</h2>
+      <div class="karte">
+        <p>Aus einer bekannten Funktion f entsteht durch Verschieben, Strecken und Spiegeln eine neue Funktion g:</p>
+        <p class="gleichung term-gross"><span class="term">g(x) = a · f(x − c) + d</span></p>
+        <p>Das kennst du schon von der Scheitelpunktform: g(x) = a(x − d)² + e ist die verschobene und gestreckte Normalparabel f(x) = x². Jetzt geht das mit jeder Funktion, zum Beispiel mit f(x) = x³ oder f(x) = 1/x. <strong>Achtung:</strong> Hier heißt die Verschiebung nach rechts <strong>c</strong> und die nach oben <strong>d</strong>. Das d hat also eine andere Bedeutung als in der Scheitelpunktform.</p>
+      </div>
+      <h2>Probiere es aus</h2>
+      <div class="karte">
+        <p>Wähle eine Funktion f und verändere a, c und d. Gestrichelt siehst du den Graphen von f.</p>
+        <div id="ausprobieren"></div>
+      </div>
+
+      <h2>Verschieben nach oben und unten: + d</h2>
+        <div class="karte mit-graph">
+          <div>
+          <p>g(x) = f(x) + d: Zu jedem Funktionswert wird d addiert. Der Graph wird um <strong>d nach oben</strong> verschoben (bei negativem d nach unten).</p>
+          <p>Beispiel: f(x) = x³ und <span class="term">g(x) = x³ + 2</span></p>
+          </div>
+          <div class="transformiert" data-f="3" data-d="2"></div>
+        </div>
+      <h2>Verschieben nach rechts und links: x − c</h2>
+        <div class="karte mit-graph">
+          <div>
+          <p>g(x) = f(x − c): Der Graph wird um <strong>c nach rechts</strong> verschoben. Bei (x + 2) also um 2 nach <strong>links</strong>.</p>
+          <p>Beispiel: f(x) = 1/x und <span class="term">g(x) = 1/(x − 2)</span>. Die Polstelle wandert von 0 nach 2.</p>
+          </div>
+          <div class="transformiert" data-f="-1" data-c="2"></div>
+        </div>
+      <h2>Strecken und Spiegeln in y-Richtung: a · f(x)</h2>
+        <div class="karte mit-graph">
+          <div>
+          <p>g(x) = a · f(x): Jeder Funktionswert wird mit a multipliziert.</p>
+          <ul>
+            <li>a &gt; 1: in y-Richtung <strong>gestreckt</strong></li>
+            <li>0 &lt; a &lt; 1: in y-Richtung <strong>gestaucht</strong></li>
+            <li>a &lt; 0: zusätzlich an der <strong>x-Achse gespiegelt</strong></li>
+          </ul>
+          <p>Beispiel: f(x) = x³ und <span class="term">g(x) = −2x³</span></p>
+          </div>
+          <div class="transformiert" data-f="3" data-a="-2"></div>
+        </div>
+      <h2>Weitere Transformationen</h2>
+      <div class="karte">
+        <ul>
+          <li><strong>Spiegeln an der y-Achse:</strong> g(x) = f(−x). Jeder Punkt (x | y) wandert nach (−x | y).</li>
+          <li><strong>Strecken in x-Richtung:</strong> g(x) = f(b · x) staucht den Graphen in x-Richtung mit dem Faktor 1/b. Bei Potenzfunktionen lässt sich das auch als Streckung in y-Richtung schreiben, zum Beispiel (2x)² = 4x².</li>
+        </ul>
+      </div>
+      <div class="karte merke abstand">
+        <h3>Merke: g(x) = a · f(x − c) + d</h3>
+        <ul>
+          <li><strong>c</strong>: Verschiebung nach rechts (c &gt; 0) oder links (c &lt; 0). <strong>Vorsicht:</strong> (x − 3) bedeutet nach rechts, (x + 3) nach links.</li>
+          <li><strong>d</strong>: Verschiebung nach oben (d &gt; 0) oder unten (d &lt; 0).</li>
+          <li><strong>a</strong>: Streckung (Betrag größer 1), Stauchung (Betrag kleiner 1), Spiegelung an der x-Achse (a negativ).</li>
+          <li>Ein Punkt (x | y) von f wandert zu <strong>(x + c | a · y + d)</strong>.</li>
+          <li>Asymptoten wandern mit: Bei g(x) = a/(x − c) + d ist x = c die senkrechte und y = d die waagerechte Asymptote.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="beispiele">
+      <h2>Beispiele</h2>
+      <div class="beispiele">
+        <div class="karte">
+          <h3>Beschreibung zum Term</h3>
+          <p>f(x) = x³ und <span class="term">g(x) = 0,5(x + 1)³ − 2</span></p>
+          <ul>
+            <li>(x + 1): um 1 nach links</li>
+            <li>0,5: in y-Richtung gestaucht</li>
+            <li>− 2: um 2 nach unten</li>
+          </ul>
+        </div>
+        <div class="karte">
+          <h3>Term zur Beschreibung</h3>
+          <p>Der Graph von f(x) = 1/x² wird an der x-Achse gespiegelt, um 3 nach rechts und um 1 nach oben verschoben.</p>
+          <p><span class="term">g(x) = −1/(x − 3)² + 1</span></p>
+          <p>Senkrechte Asymptote x = 3, waagerechte Asymptote y = 1.</p>
+        </div>
+        <div class="karte">
+          <h3>Wohin wandert ein Punkt?</h3>
+          <p>Der Punkt (1 | 1) liegt auf f(x) = x². Für <span class="term">g(x) = 2(x − 3)² + 1</span>:</p>
+          <p>x-Koordinate: 1 + 3 = 4. y-Koordinate: 2 · 1 + 1 = 3. Der Punkt wandert nach (4 | 3).</p>
+        </div>
+      </div>
+      <h2>Achtung: Typische Fehler</h2>
+      <div class="beispiele">
+        <div class="karte">
+          <h3>Richtung bei c</h3>
+          <p>g(x) = (x − 2)³ ist um 2 nach <strong>rechts</strong> verschoben, nicht nach links. Das Minus in der Klammer täuscht.</p>
+        </div>
+        <div class="karte">
+          <h3>Reihenfolge bei a und d</h3>
+          <p>Bei a · f(x) + d wird zuerst gestreckt, dann verschoben. Ein Punkt mit y = 1 wandert also zu a · 1 + d, nicht zu a · (1 + d).</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="uebungen">
+      <h2>Übungen</h2>
+      <p>Nach drei richtigen Lösungen kommst du in die nächste Stufe. Gibt es mehr als zwei Stufen, kannst du sie auch selbst wählen. Terme tippst du zum Beispiel so: 2(x-1)^3+4 oder -1/(x+2)^2+3.</p>
+      <div class="karte">
+        <h3>Übung 1: Transformationen am Term erkennen</h3>
+        <div id="erkennen"></div>
+      </div>
+      <div class="karte">
+        <h3>Übung 2: Parameter am Graphen ablesen</h3>
+        <div id="ablesen"></div>
+      </div>
+      <div class="karte">
+        <h3>Übung 3: Term aufstellen</h3>
+        <div id="aufstellen"></div>
+      </div>
+      <div class="karte">
+        <h3>Übung 4: Wohin wandert der Punkt?</h3>
+        <div id="punkt"></div>
+      </div>
+      <div class="karte">
+        <h3>Übung 5: Graphen und Terme zuordnen</h3>
+        <div id="zuordnen"></div>
+      </div>
+    </section>
+    <noscript>
+      <p>Bitte aktiviere JavaScript, damit Navigation und Übungen funktionieren.</p>
+      <p><a href="../../../impressum/index.html">Impressum</a> · <a href="../../../datenschutz/index.html">Datenschutz</a></p>
+    </noscript>
+  </main>
+</body>
+</html>

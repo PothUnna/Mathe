@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Potenzfunktionen mit natürlichen Exponenten – Klasse 11</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../../../css/style.css">
+  <script src="../../../js/struktur.js" defer></script>
+  <script src="../../../js/script.js" defer></script>
+  <script src="../../../js/koordinaten.js" defer></script>
+  <script src="uebungen.js" defer></script>
+</head>
+<body data-pfad="klasse-11/funktionen/potenzfunktionen">
+  <nav id="pfad" aria-label="Pfad"></nav>
+  <main>
+    <h1>Potenzfunktionen mit natürlichen Exponenten</h1>
+    <p class="einleitung">Hier lernst du Funktionen der Form f(x) = xⁿ kennen und wie die Hochzahl n den Graphen bestimmt.</p>
+    <div class="inhalt-links">
+      <a class="knopf" href="#erklaerung">Erklärung</a>
+      <a class="knopf" href="#beispiele">Beispiele</a>
+      <a class="knopf" href="#uebungen">Übungen</a>
+    </div>
+
+    <section id="erklaerung">
+      <h2>Was ist eine Potenzfunktion?</h2>
+      <div class="karte">
+        <p>Eine Funktion der Form <span class="term">f(x) = a · x<sup>n</sup></span> mit einer natürlichen Zahl n heißt <strong>Potenzfunktion</strong>. n heißt <strong>Exponent</strong> oder Hochzahl. Du kennst schon zwei Beispiele:</p>
+        <ul>
+          <li>n = 1: f(x) = x ist eine Gerade.</li>
+          <li>n = 2: f(x) = x<sup>2</sup> ist die Normalparabel.</li>
+        </ul>
+        <p>Für die Hochzahl gilt: x<sup>3</sup> = x · x · x. Bei negativen Zahlen kommt es auf das Vorzeichen an:</p>
+          <div class="tabelle"><table class="wertetabelle"><tr><th scope="row">x</th><td>−2</td><td>−1</td><td>0</td><td>1</td><td>2</td></tr><tr><th scope="row">x²</th><td>4</td><td>1</td><td>0</td><td>1</td><td>4</td></tr></table></div>
+          <div class="tabelle"><table class="wertetabelle"><tr><th scope="row">x</th><td>−2</td><td>−1</td><td>0</td><td>1</td><td>2</td></tr><tr><th scope="row">x³</th><td>−8</td><td>−1</td><td>0</td><td>1</td><td>8</td></tr></table></div>
+      </div>
+
+      <h2>Gerade Exponenten</h2>
+        <div class="karte mit-graph">
+          <div>
+          <p>Die Graphen von <span class="term">f(x) = x²</span>, <span class="term">f(x) = x<sup>4</sup></span> und <span class="term">f(x) = x<sup>6</sup></span> sehen ähnlich aus:</p>
+          <ul>
+            <li>Sie sind <strong>achsensymmetrisch zur y-Achse</strong>, denn f(−x) = f(x).</li>
+            <li>Sie gehen durch (−1 | 1), (0 | 0) und (1 | 1).</li>
+            <li>Die Funktionswerte sind nie negativ.</li>
+            <li>Für x → ∞ und für x → −∞ gilt f(x) → ∞. Der Graph kommt also von „links oben“ und geht nach „rechts oben“.</li>
+          </ul>
+          <p>Je größer n ist, desto flacher ist der Graph zwischen −1 und 1 und desto steiler außerhalb.</p>
+          </div>
+          <div class="kurven" data-f="x^2;x^4;x^6" data-namen="f(x) = x²,f(x) = x⁴,f(x) = x⁶" data-punkt="-1,1;1,1;0,0"></div>
+        </div>
+      <h2>Ungerade Exponenten</h2>
+        <div class="karte mit-graph">
+          <div>
+          <p>Die Graphen von <span class="term">f(x) = x</span>, <span class="term">f(x) = x<sup>3</sup></span> und <span class="term">f(x) = x<sup>5</sup></span>:</p>
+          <ul>
+            <li>Sie sind <strong>punktsymmetrisch zum Ursprung</strong>, denn f(−x) = −f(x).</li>
+            <li>Sie gehen durch (−1 | −1), (0 | 0) und (1 | 1).</li>
+            <li>Für x → ∞ gilt f(x) → ∞, für x → −∞ gilt f(x) → −∞. Der Graph kommt von „links unten“ und geht nach „rechts oben“.</li>
+          </ul>
+          </div>
+          <div class="kurven" data-f="x^1;x^3;x^5" data-namen="f(x) = x,f(x) = x³,f(x) = x⁵" data-punkt="-1,-1;1,1;0,0"></div>
+        </div>
+      <h2>Probiere es aus</h2>
+      <div class="karte">
+        <p>Verändere n und a. Achte auf die Symmetrie und darauf, woher der Graph kommt und wohin er geht.</p>
+        <div id="ausprobieren"></div>
+      </div>
+
+      <h2>Der Faktor a</h2>
+      <div class="karte">
+        <p>Wie bei Parabeln streckt oder staucht a den Graphen in y-Richtung. Ist a negativ, wird der Graph an der x-Achse gespiegelt. Dann drehen sich auch die Richtungen um: Bei f(x) = −x³ kommt der Graph von links oben und geht nach rechts unten.</p>
+      </div>
+      <div class="karte merke abstand">
+        <h3>Merke</h3>
+        <ul>
+          <li><strong>n gerade:</strong> achsensymmetrisch zur y-Achse, durch (−1 | 1) und (1 | 1).</li>
+          <li><strong>n ungerade:</strong> punktsymmetrisch zum Ursprung, durch (−1 | −1) und (1 | 1).</li>
+          <li><strong>Verhalten im Unendlichen</strong> (für a &gt; 0): Für x → ∞ gilt immer f(x) → ∞. Für x → −∞ gilt f(x) → ∞ bei geradem n und f(x) → −∞ bei ungeradem n.</li>
+          <li>Ist a negativ, kehren sich alle Richtungen um.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="beispiele">
+      <h2>Beispiele</h2>
+      <div class="beispiele">
+        <div class="karte">
+          <h3>Funktionswert mit Minus</h3>
+          <p>f(x) = x<sup>4</sup> und g(x) = x<sup>5</sup></p>
+          <p>f(−2) = (−2)⁴ = 16, denn vier Minuszeichen ergeben Plus.</p>
+          <p>g(−2) = (−2)⁵ = −32, denn fünf Minuszeichen ergeben Minus.</p>
+        </div>
+        <div class="karte">
+          <h3>a bestimmen</h3>
+          <p>Der Graph von f(x) = a · x<sup>3</sup> geht durch P(2 | 4).</p>
+          <p>4 = a · 2³ = a · 8, also a = 0,5.</p>
+          <p><span class="term">f(x) = 0,5x<sup>3</sup></span></p>
+        </div>
+        <div class="karte">
+          <h3>Verhalten im Unendlichen</h3>
+          <p>f(x) = −2x<sup>4</sup>: n ist gerade und a negativ.</p>
+          <p>Für x → ∞ und für x → −∞ gilt f(x) → −∞. Der Graph kommt von links unten und geht nach rechts unten.</p>
+        </div>
+      </div>
+      <h2>Achtung: Typische Fehler</h2>
+      <div class="beispiele">
+        <div class="karte">
+          <h3>Potenz ist nicht Produkt</h3>
+          <p>x³ bedeutet x · x · x und nicht 3 · x. Also 2³ = 8 und nicht 6.</p>
+        </div>
+        <div class="karte">
+          <h3>Klammer bei negativen Zahlen</h3>
+          <p>(−2)⁴ = 16, aber −2⁴ = −(2⁴) = −16. Setze negative Zahlen immer in Klammern.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="uebungen">
+      <h2>Übungen</h2>
+      <p>Nach drei richtigen Lösungen kommst du in die nächste Stufe. Gibt es mehr als zwei Stufen, kannst du sie auch selbst wählen. Ein Minuszeichen tippst du mit ein, Kommazahlen mit Komma.</p>
+      <div class="karte">
+        <h3>Übung 1: Wertetabelle</h3>
+        <div id="tabelle"></div>
+      </div>
+      <div class="karte">
+        <h3>Übung 2: Eigenschaften erkennen</h3>
+        <div id="eigenschaften"></div>
+      </div>
+      <div class="karte">
+        <h3>Übung 3: Graphen und Terme zuordnen</h3>
+        <div id="zuordnen"></div>
+      </div>
+      <div class="karte">
+        <h3>Übung 4: Verhalten im Unendlichen</h3>
+        <div id="unendlich"></div>
+      </div>
+      <div class="karte">
+        <h3>Übung 5: a oder n bestimmen</h3>
+        <div id="bestimmen"></div>
+      </div>
+    </section>
+    <noscript>
+      <p>Bitte aktiviere JavaScript, damit Navigation und Übungen funktionieren.</p>
+      <p><a href="../../../impressum/index.html">Impressum</a> · <a href="../../../datenschutz/index.html">Datenschutz</a></p>
+    </noscript>
+  </main>
+</body>
+</html>

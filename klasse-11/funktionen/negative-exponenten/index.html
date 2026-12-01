@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Potenzfunktionen mit negativen Exponenten – Klasse 11</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../../../css/style.css">
+  <script src="../../../js/struktur.js" defer></script>
+  <script src="../../../js/script.js" defer></script>
+  <script src="../../../js/koordinaten.js" defer></script>
+  <script src="uebungen.js" defer></script>
+</head>
+<body data-pfad="klasse-11/funktionen/negative-exponenten">
+  <nav id="pfad" aria-label="Pfad"></nav>
+  <main>
+    <h1>Potenzfunktionen mit negativen Exponenten</h1>
+    <p class="einleitung">Hier lernst du Funktionen wie f(x) = x⁻¹ = 1/x kennen. Ihre Graphen heißen Hyperbeln.</p>
+    <div class="inhalt-links">
+      <a class="knopf" href="#erklaerung">Erklärung</a>
+      <a class="knopf" href="#beispiele">Beispiele</a>
+      <a class="knopf" href="#uebungen">Übungen</a>
+    </div>
+
+    <section id="erklaerung">
+      <h2>Was bedeutet ein negativer Exponent?</h2>
+      <div class="karte">
+        <p>Ein negativer Exponent bedeutet „1 geteilt durch die Potenz“:</p>
+          <p class="gleichung"><span class="nowrap">x<sup>−1</sup></span> <span>=</span> <span class="bruch" role="img" aria-label="1 durch x"><span>1</span><span>x</span></span></p>
+          <p class="gleichung"><span class="nowrap">x<sup>−2</sup></span> <span>=</span> <span class="bruch" role="img" aria-label="1 durch x²"><span>1</span><span>x²</span></span></p>
+          <p class="gleichung"><span class="nowrap">x<sup>−n</sup></span> <span>=</span> <span class="bruch" role="img" aria-label="1 durch xⁿ"><span>1</span><span>xⁿ</span></span></p>
+        <p>Weil man nicht durch 0 teilen kann, ist die Funktion f(x) = x<sup>−n</sup> für x = 0 <strong>nicht definiert</strong>. Die Definitionsmenge ist ℝ \ {0}.</p>
+        <p>Beispiel: f(x) = x<sup>−2</sup>, dann ist f(2) = <span class="bruch" role="img" aria-label="1 durch 2²"><span>1</span><span>2²</span></span> = <span class="bruch" role="img" aria-label="1 durch 4"><span>1</span><span>4</span></span> = 0,25 und f(½) = <span class="bruch" role="img" aria-label="1 durch (½)²"><span>1</span><span>(½)²</span></span> = 4.</p>
+      </div>
+
+      <h2>Ungerade Exponenten: f(x) = x⁻¹, x⁻³, …</h2>
+        <div class="karte mit-graph">
+          <div>
+          <ul>
+            <li>Der Graph besteht aus zwei Ästen im <strong>1. und 3. Quadranten</strong>.</li>
+            <li>Er ist <strong>punktsymmetrisch zum Ursprung</strong>.</li>
+            <li>Er geht durch (1 | 1) und (−1 | −1).</li>
+          </ul>
+          </div>
+          <div class="kurven" data-f="x^-1;x^-3" data-namen="f(x) = x⁻¹,f(x) = x⁻³" data-punkt="1,1;-1,-1"></div>
+        </div>
+      <h2>Gerade Exponenten: f(x) = x⁻², x⁻⁴, …</h2>
+        <div class="karte mit-graph">
+          <div>
+          <ul>
+            <li>Beide Äste liegen im <strong>1. und 2. Quadranten</strong>, die Funktionswerte sind immer positiv.</li>
+            <li>Der Graph ist <strong>achsensymmetrisch zur y-Achse</strong>.</li>
+            <li>Er geht durch (1 | 1) und (−1 | 1).</li>
+          </ul>
+          </div>
+          <div class="kurven" data-f="x^-2;x^-4" data-namen="f(x) = x⁻²,f(x) = x⁻⁴" data-punkt="1,1;-1,1"></div>
+        </div>
+      <h2>Asymptoten</h2>
+      <div class="karte">
+        <p>Der Graph kommt bestimmten Geraden immer näher, ohne sie zu berühren. Solche Geraden heißen <strong>Asymptoten</strong>.</p>
+        <ul>
+          <li><strong>Waagerechte Asymptote: die x-Achse (y = 0).</strong> Für x → ∞ und x → −∞ geht f(x) → 0, denn 1 geteilt durch eine sehr große Zahl ist fast 0.</li>
+          <li><strong>Senkrechte Asymptote: die y-Achse (x = 0).</strong> Nähert sich x der 0, werden die Funktionswerte sehr groß, denn 1 geteilt durch eine sehr kleine Zahl ist sehr groß. x = 0 heißt <strong>Polstelle</strong>.</li>
+        </ul>
+      </div>
+      <div class="karte merke abstand">
+        <h3>Merke</h3>
+        <ul>
+          <li>x⁻ⁿ = 1/xⁿ, nicht definiert für x = 0.</li>
+          <li><strong>n ungerade:</strong> punktsymmetrisch zum Ursprung, Äste im 1. und 3. Quadranten.</li>
+          <li><strong>n gerade:</strong> achsensymmetrisch zur y-Achse, Äste im 1. und 2. Quadranten.</li>
+          <li>Asymptoten: x-Achse und y-Achse. Für x → ±∞ geht f(x) → 0.</li>
+          <li>Ein Faktor a streckt oder staucht, ein negatives a spiegelt an der x-Achse.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="beispiele">
+      <h2>Beispiele</h2>
+      <div class="beispiele">
+        <div class="karte">
+          <h3>Umschreiben</h3>
+          <p class="gleichung"><span class="bruch" role="img" aria-label="3 durch x²"><span>3</span><span>x²</span></span> <span>=</span> <span class="nowrap">3x<sup>−2</sup></span></p>
+          <p class="gleichung"><span class="bruch" role="img" aria-label="1 durch 2x"><span>1</span><span>2x</span></span> <span>=</span> <span class="bruch" role="img" aria-label="1 durch 2"><span>1</span><span>2</span></span> · <span class="nowrap">x<sup>−1</sup></span> <span>=</span> <span class="nowrap">0,5x<sup>−1</sup></span></p>
+          <p>Achtung: <span class="bruch" role="img" aria-label="1 durch 2x"><span>1</span><span>2x</span></span> ist nicht dasselbe wie 2x<sup>−1</sup> = <span class="bruch" role="img" aria-label="2 durch x"><span>2</span><span>x</span></span>.</p>
+        </div>
+        <div class="karte">
+          <h3>Verhalten an der Polstelle</h3>
+          <p>f(x) = x<sup>−1</sup>:</p>
+          <ul>
+            <li>x → 0 von rechts (x = 0,1; 0,01; …): f(x) = 10; 100; … → +∞</li>
+            <li>x → 0 von links (x = −0,1; −0,01; …): f(x) = −10; −100; … → −∞</li>
+          </ul>
+          <p>Bei geradem Exponenten geht f(x) auf beiden Seiten gegen +∞.</p>
+        </div>
+        <div class="karte">
+          <h3>Funktionswerte mit Bruch</h3>
+          <p>f(x) = 2x<sup>−3</sup></p>
+          <p class="gleichung">f(2) <span>=</span> 2 · <span class="bruch" role="img" aria-label="1 durch 2³"><span>1</span><span>2³</span></span> <span>=</span> <span class="bruch" role="img" aria-label="2 durch 8"><span>2</span><span>8</span></span> <span>=</span> 0,25</p>
+          <p class="gleichung">f(−1) <span>=</span> 2 · <span class="bruch" role="img" aria-label="1 durch (−1)³"><span>1</span><span>(−1)³</span></span> <span>=</span> −2</p>
+        </div>
+      </div>
+      <h2>Achtung: Typische Fehler</h2>
+      <div class="beispiele">
+        <div class="karte">
+          <h3>Negativer Exponent heißt nicht negativ</h3>
+          <p>x⁻² ist <strong>nicht</strong> −x². Für x = 2 ist 2⁻² = 0,25 und −2² = −4.</p>
+        </div>
+        <div class="karte">
+          <h3>Der Graph schneidet die Achsen nicht</h3>
+          <p>Weder bei x = 0 noch bei y = 0 gibt es einen Punkt auf dem Graphen. Es gibt keine Nullstelle.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="uebungen">
+      <h2>Übungen</h2>
+      <p>Nach drei richtigen Lösungen kommst du in die nächste Stufe. Gibt es mehr als zwei Stufen, kannst du sie auch selbst wählen. Ergebnisse kannst du als Kommazahl oder als Bruch mit Schrägstrich eintippen, zum Beispiel 0,25 oder 1/4.</p>
+      <div class="karte">
+        <h3>Übung 1: Schreibweisen</h3>
+        <div id="schreibweisen"></div>
+      </div>
+      <div class="karte">
+        <h3>Übung 2: Funktionswerte berechnen</h3>
+        <div id="werte"></div>
+      </div>
+      <div class="karte">
+        <h3>Übung 3: Eigenschaften erkennen</h3>
+        <div id="eigenschaften"></div>
+      </div>
+      <div class="karte">
+        <h3>Übung 4: Graphen und Terme zuordnen</h3>
+        <div id="zuordnen"></div>
+      </div>
+      <div class="karte">
+        <h3>Übung 5: Verhalten im Unendlichen und an der Polstelle</h3>
+        <div id="verhalten"></div>
+      </div>
+    </section>
+    <noscript>
+      <p>Bitte aktiviere JavaScript, damit Navigation und Übungen funktionieren.</p>
+      <p><a href="../../../impressum/index.html">Impressum</a> · <a href="../../../datenschutz/index.html">Datenschutz</a></p>
+    </noscript>
+  </main>
+</body>
+</html>

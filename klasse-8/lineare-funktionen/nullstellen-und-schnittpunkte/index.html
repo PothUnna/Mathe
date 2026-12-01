@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Nullstellen und Schnittpunkte – Klasse 8</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../../../css/style.css">
+  <script src="../../../js/struktur.js" defer></script>
+  <script src="../../../js/script.js" defer></script>
+  <script src="../../../js/koordinaten.js" defer></script>
+  <script src="uebungen.js" defer></script>
+</head>
+<body data-pfad="klasse-8/lineare-funktionen/nullstellen-und-schnittpunkte">
+  <nav id="pfad" aria-label="Pfad"></nav>
+  <main>
+    <h1>Nullstellen und Schnittpunkte</h1>
+    <p class="einleitung">Hier lernst du, wo ein Graph die x-Achse schneidet, wann eine Funktion einen bestimmten Wert hat und wo sich zwei Graphen schneiden.</p>
+    <div class="inhalt-links">
+      <a class="knopf" href="#erklaerung">Erklärung</a>
+      <a class="knopf" href="#beispiele">Beispiele</a>
+      <a class="knopf" href="#uebungen">Übungen</a>
+    </div>
+
+    <section id="erklaerung">
+      <h2>Nullstelle: f(x) = 0</h2>
+        <div class="karte mit-graph">
+          <div>
+          <p>Eine <strong>Nullstelle</strong> ist die Stelle x, an der der Graph die <strong>x-Achse</strong> schneidet. Dort ist der Funktionswert 0.</p>
+          <p><strong>Zeichnerisch:</strong> Lies ab, wo die Gerade die x-Achse schneidet. Hier bei x = 2.</p>
+          <p><strong>Rechnerisch:</strong> Setze den Term gleich 0 und löse nach x auf. Für <span class="term">f(x) = 2x − 4</span>:</p>
+          <p class="gleichung">2x − 4 <span>=</span> 0 <span>&nbsp;|&nbsp;+ 4</span></p>
+          <p class="gleichung">2x <span>=</span> 4 <span>&nbsp;|&nbsp;: 2</span></p>
+          <p class="gleichung"><strong>x = 2</strong></p>
+          <p>Der Schnittpunkt mit der x-Achse ist <strong>N(2 | 0)</strong>.</p>
+          </div>
+          <div class="graph" data-m="2" data-b="-4" data-punkt="2,0"></div>
+        </div>
+      <h2>Wann hat f den Wert a? f(x) = a</h2>
+        <div class="karte mit-graph">
+          <div>
+          <p>Für welches x ist <span class="term">f(x) = 2x − 1</span> gleich 5?</p>
+          <p><strong>Zeichnerisch:</strong> Zeichne die waagerechte Gerade y = 5. Wo sie den Graphen schneidet, liest du x ab: x = 3.</p>
+          <p><strong>Rechnerisch:</strong> Setze den Term gleich 5:</p>
+          <p class="gleichung">2x − 1 <span>=</span> 5 <span>&nbsp;|&nbsp;+ 1</span></p>
+          <p class="gleichung">2x <span>=</span> 6 <span>&nbsp;|&nbsp;: 2</span></p>
+          <p class="gleichung"><strong>x = 3</strong></p>
+          </div>
+          <div class="graph" data-m="2" data-b="-1" data-zweite="0,5" data-punkt="3,5"></div>
+        </div>
+      <h2>Schnittpunkt zweier Geraden: f(x) = g(x)</h2>
+        <div class="karte mit-graph">
+          <div>
+          <p><span class="term">f(x) = 2x − 1</span> und <span class="term">g(x) = −x + 5</span></p>
+          <p><strong>Zeichnerisch:</strong> Zeichne beide Geraden und lies den Schnittpunkt ab: S(2 | 3).</p>
+          <p><strong>Rechnerisch:</strong> Am Schnittpunkt haben beide den gleichen Funktionswert. Setze die Terme gleich und löse nach x auf:</p>
+          <p class="gleichung">2x − 1 <span>=</span> −x + 5 <span>&nbsp;|&nbsp;+ x</span></p>
+          <p class="gleichung">3x − 1 <span>=</span> 5 <span>&nbsp;|&nbsp;+ 1</span></p>
+          <p class="gleichung">3x <span>=</span> 6 <span>&nbsp;|&nbsp;: 3</span></p>
+          <p class="gleichung"><strong>x = 2</strong></p>
+          <p>Setze x = 2 in eine der beiden Funktionen ein, um y zu bekommen: f(2) = 2 · 2 − 1 = 3. Also <strong>S(2 | 3)</strong>.</p>
+          </div>
+          <div class="graph" data-m="2" data-b="-1" data-zweite="-1,5" data-namen="f,g" data-punkt="2,3"></div>
+        </div>
+      <div class="karte merke abstand">
+        <h3>Merke</h3>
+        <ul>
+          <li><strong>Nullstelle:</strong> f(x) = 0 lösen. Der Graph schneidet dort die x-Achse.</li>
+          <li><strong>Wert a:</strong> f(x) = a lösen. Zeichnerisch: Schnitt mit der waagerechten Geraden y = a.</li>
+          <li><strong>Schnittpunkt:</strong> f(x) = g(x) lösen. Das ergibt x. Setze x dann in f oder g ein, um y zu bekommen.</li>
+          <li>Zeichnerische Lösungen sind ungenau, wenn der Punkt nicht genau auf dem Gitter liegt. Rechnerisch bekommst du immer das genaue Ergebnis.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="beispiele">
+      <h2>Beispiele</h2>
+      <div class="beispiele">
+        <div class="karte">
+          <h3>Nullstelle mit Bruch</h3>
+          <p><span class="term">f(x) = −3x + 2</span></p>
+          <p class="gleichung">−3x + 2 <span>=</span> 0 <span>&nbsp;|&nbsp;− 2</span></p>
+          <p class="gleichung">−3x <span>=</span> −2 <span>&nbsp;|&nbsp;: (−3)</span></p>
+          <p class="gleichung">x <span>=</span> <span class="bruch" role="img" aria-label="2 durch 3"><span>2</span><span>3</span></span></p>
+          <p>Die Nullstelle liegt bei x = <span class="bruch" role="img" aria-label="2 durch 3"><span>2</span><span>3</span></span>. Am Graphen kann man sie nur ungefähr ablesen.</p>
+        </div>
+        <div class="karte">
+          <h3>Parallele Geraden</h3>
+          <p><span class="term">f(x) = 2x + 1</span> und <span class="term">g(x) = 2x − 3</span></p>
+          <p class="gleichung">2x + 1 <span>=</span> 2x − 3 <span>&nbsp;|&nbsp;− 2x</span></p>
+          <p class="gleichung">1 <span>=</span> −3</p>
+          <p>Das ist falsch. Die Geraden haben die gleiche Steigung, sie sind <strong>parallel</strong>. Es gibt <strong>keinen Schnittpunkt</strong>.</p>
+        </div>
+        <div class="karte">
+          <h3>Textaufgabe: Wann ist die Kerze abgebrannt?</h3>
+          <p>Eine Kerze ist 24 cm hoch und wird pro Stunde 1,5 cm kürzer: <span class="term">f(x) = −1,5x + 24</span>.</p>
+          <p>Abgebrannt heißt: Die Höhe ist 0.</p>
+          <p class="gleichung">−1,5x + 24 <span>=</span> 0 <span>&nbsp;|&nbsp;− 24</span></p>
+          <p class="gleichung">−1,5x <span>=</span> −24 <span>&nbsp;|&nbsp;: (−1,5)</span></p>
+          <p class="gleichung">x <span>=</span> 16</p>
+          <p>Nach <strong>16 Stunden</strong> ist die Kerze abgebrannt.</p>
+        </div>
+        <div class="karte">
+          <h3>Textaufgabe: Welcher Tarif ist günstiger?</h3>
+          <p>Tarif A: 10 € im Monat und 0,20 € pro Minute: <span class="term">f(x) = 0,2x + 10</span><br>Tarif B: 0,40 € pro Minute: <span class="term">g(x) = 0,4x</span></p>
+          <p class="gleichung">0,2x + 10 <span>=</span> 0,4x <span>&nbsp;|&nbsp;− 0,2x</span></p>
+          <p class="gleichung">10 <span>=</span> 0,2x <span>&nbsp;|&nbsp;: 0,2</span></p>
+          <p class="gleichung">x <span>=</span> 50</p>
+          <p>Bei <strong>50 Minuten</strong> kosten beide 20 €. Wer mehr telefoniert, ist mit Tarif A günstiger.</p>
+        </div>
+      </div>
+      <h2>Achtung: Typische Fehler</h2>
+      <div class="beispiele">
+        <div class="karte">
+          <h3>Nullstelle und y-Achsenabschnitt verwechselt</h3>
+          <p>Die Nullstelle liegt auf der <strong>x-Achse</strong>. b ist der Schnittpunkt mit der <strong>y-Achse</strong>.</p>
+        </div>
+        <div class="karte">
+          <h3>y vergessen</h3>
+          <p>Beim Schnittpunkt ist x nur die halbe Antwort. Setze x ein und berechne auch y.</p>
+        </div>
+        <div class="karte">
+          <h3>Vorzeichen beim Umstellen</h3>
+          <p>Steht −3x = −2 da, teilst du durch −3. Dann ist x = 2/3 und nicht −2/3.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="uebungen">
+      <h2>Übungen</h2>
+      <p>Nach drei richtigen Lösungen kommst du in die nächste Stufe. Gibt es mehr als zwei Stufen, kannst du sie auch selbst wählen. Geht ein Ergebnis nicht auf, schreibe es als Bruch, zum Beispiel 2/3. Ein Minuszeichen tippst du mit ein.</p>
+      <div class="karte">
+        <h3>Übung 1: Nullstellen ablesen</h3>
+        <div id="nullablesen"></div>
+      </div>
+      <div class="karte">
+        <h3>Übung 2: Nullstellen berechnen</h3>
+        <div id="nullrechnen"></div>
+      </div>
+      <div class="karte">
+        <h3>Übung 3: Wann hat f den Wert a?</h3>
+        <div id="wert"></div>
+      </div>
+      <div class="karte">
+        <h3>Übung 4: Schnittpunkt zeichnerisch</h3>
+        <div id="schnittzeichnen"></div>
+      </div>
+      <div class="karte">
+        <h3>Übung 5: Schnittpunkt berechnen</h3>
+        <div id="schnittrechnen"></div>
+      </div>
+      <div class="karte">
+        <h3>Übung 6: Textaufgaben</h3>
+        <div id="text"></div>
+      </div>
+    </section>
+    <noscript>
+      <p>Bitte aktiviere JavaScript, damit Navigation und Übungen funktionieren.</p>
+      <p><a href="../../../impressum/index.html">Impressum</a> · <a href="../../../datenschutz/index.html">Datenschutz</a></p>
+    </noscript>
+  </main>
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Randverhalten – Klasse 11</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../../../css/style.css">
+  <script src="../../../js/struktur.js" defer></script>
+  <script src="../../../js/script.js" defer></script>
+  <script src="../../../js/koordinaten.js" defer></script>
+  <script src="uebungen.js" defer></script>
+</head>
+<body data-pfad="klasse-11/ganzrationale-funktionen/randverhalten">
+  <nav id="pfad" aria-label="Pfad"></nav>
+  <main>
+    <h1>Randverhalten</h1>
+    <p class="einleitung">Hier lernst du, wie sich der Graph einer ganzrationalen Funktion für sehr große und sehr kleine x verhält und wie man das am Term erkennt.</p>
+    <div class="inhalt-links">
+      <a class="knopf" href="#erklaerung">Erklärung</a>
+      <a class="knopf" href="#beispiele">Beispiele</a>
+      <a class="knopf" href="#uebungen">Übungen</a>
+    </div>
+
+    <section id="erklaerung">
+      <h2>Die Idee</h2>
+      <div class="karte">
+        <p>Was passiert mit <span class="term">f(x) = x<sup>3</sup> − 5x<sup>2</sup></span>, wenn x sehr groß wird? Vergleiche mit x<sup>3</sup>:</p>
+        <div class="tabelle"><table class="wertetabelle"><tr><th scope="row">x</th><td>10</td><td>100</td><td>1000</td></tr><tr><th scope="row">x³</th><td>1000</td><td>1 000 000</td><td>1 000 000 000</td></tr><tr><th scope="row">x³ − 5x²</th><td>500</td><td>950 000</td><td>995 000 000</td></tr></table></div>
+        <p>Je größer x ist, desto weniger fällt − 5x<sup>2</sup> ins Gewicht. Für sehr große und sehr kleine x bestimmt allein der Summand mit der <strong>höchsten Potenz</strong> das Verhalten. Er heißt <strong>Leitterm</strong>, seine Zahl davor <strong>Leitkoeffizient</strong>.</p>
+        <p>Man schreibt: Für <strong>x → ∞</strong> gilt <strong>f(x) → ∞</strong>. Gesprochen: „Für x gegen unendlich geht f(x) gegen unendlich.“ Dieses Verhalten für x → ∞ und x → −∞ heißt <strong>Randverhalten</strong> oder Verhalten im Unendlichen.</p>
+      </div>
+
+      <h2>Ungerader Grad</h2>
+      <div class="karte mit-graph">
+        <div>
+          <p>Bei ungeradem Grad verhält sich der Graph wie x<sup>3</sup>: Er kommt von der einen Seite und geht zur anderen.</p>
+          <ul>
+            <li><span class="term">f(x) = 0,5x<sup>3</sup> − 2x + 1</span>: Leitkoeffizient positiv. Der Graph verläuft von <strong>links unten nach rechts oben</strong>.</li>
+            <li><span class="term">g(x) = −x<sup>3</sup> + 2x<sup>2</sup></span>: Leitkoeffizient negativ. Der Graph verläuft von <strong>links oben nach rechts unten</strong>.</li>
+          </ul>
+        </div>
+        <div class="ganzrational" data-f="0,5x^3-2x+1;-x^3+2x^2" data-namen="f(x) = 0,5x³ − 2x + 1;g(x) = −x³ + 2x²" data-beschreibung="Zwei Graphen von Funktionen dritten Grades"></div>
+      </div>
+      <h2>Gerader Grad</h2>
+      <div class="karte mit-graph">
+        <div>
+          <p>Bei geradem Grad verhält sich der Graph wie x<sup>2</sup>: Beide Enden zeigen in dieselbe Richtung.</p>
+          <ul>
+            <li><span class="term">f(x) = 0,5x<sup>4</sup> − 2x<sup>2</sup></span>: Leitkoeffizient positiv. Der Graph verläuft von <strong>links oben nach rechts oben</strong>.</li>
+            <li><span class="term">g(x) = −0,5x<sup>4</sup> + x<sup>3</sup> + 2</span>: Leitkoeffizient negativ. Der Graph verläuft von <strong>links unten nach rechts unten</strong>.</li>
+          </ul>
+        </div>
+        <div class="ganzrational" data-f="0,5x^4-2x^2;-0,5x^4+x^3+2" data-namen="f(x) = 0,5x⁴ − 2x²;g(x) = −0,5x⁴ + x³ + 2" data-beschreibung="Zwei Graphen von Funktionen vierten Grades"></div>
+      </div>
+      <div class="karte merke abstand">
+        <h3>Merke: Der Leitterm a · x<sup>n</sup> entscheidet</h3>
+        <div class="tabelle"><table class="wertetabelle">
+          <tr><th scope="col"></th><th scope="col">a &gt; 0</th><th scope="col">a &lt; 0</th></tr>
+          <tr><th scope="row">n gerade</th><td>links oben → rechts oben<br>x → −∞: f(x) → ∞<br>x → ∞: f(x) → ∞</td><td>links unten → rechts unten<br>x → −∞: f(x) → −∞<br>x → ∞: f(x) → −∞</td></tr>
+          <tr><th scope="row">n ungerade</th><td>links unten → rechts oben<br>x → −∞: f(x) → −∞<br>x → ∞: f(x) → ∞</td><td>links oben → rechts unten<br>x → −∞: f(x) → ∞<br>x → ∞: f(x) → −∞</td></tr>
+        </table></div>
+        <p>Der Leitterm muss nicht vorne stehen. Suche immer die <strong>höchste Potenz</strong> von x.</p>
+      </div>
+    </section>
+
+    <section id="beispiele">
+      <h2>Beispiele</h2>
+      <div class="beispiele">
+        <div class="karte">
+          <h3>Leitterm steht hinten</h3>
+          <p><span class="term">f(x) = 3x<sup>2</sup> + 1 − 2x<sup>5</sup></span></p>
+          <p>Höchste Potenz: x<sup>5</sup>. Leitterm −2x<sup>5</sup>, Grad 5 ist ungerade, a = −2 ist negativ.</p>
+          <p>Der Graph verläuft von links oben nach rechts unten.</p>
+        </div>
+        <div class="karte">
+          <h3>Produkt von Klammern</h3>
+          <p><span class="term">f(x) = (2x − 1)(x + 3)<sup>2</sup></span></p>
+          <p>Beim Ausmultiplizieren entsteht die höchste Potenz aus den x der Klammern: 2x · x · x = 2x<sup>3</sup>.</p>
+          <p>Grad 3, a = 2: von links unten nach rechts oben.</p>
+        </div>
+        <div class="karte">
+          <h3>Mit Grenzwert-Schreibweise</h3>
+          <p><span class="term">f(x) = −x<sup>4</sup> + 10x<sup>3</sup></span></p>
+          <p>Leitterm −x<sup>4</sup>: Für x → ∞ gilt f(x) → −∞ und für x → −∞ gilt f(x) → −∞.</p>
+        </div>
+      </div>
+      <h2>Achtung: Typische Fehler</h2>
+      <div class="beispiele">
+        <div class="karte">
+          <h3>Erster Summand ist nicht immer der Leitterm</h3>
+          <p>Bei f(x) = 4x<sup>3</sup> − x<sup>6</sup> ist der Leitterm −x<sup>6</sup>, nicht 4x<sup>3</sup>. Es zählt die höchste Potenz, nicht die größte Zahl davor.</p>
+        </div>
+        <div class="karte">
+          <h3>Vorzeichen bei x → −∞</h3>
+          <p>Bei ungeradem Grad wechselt das Vorzeichen: (−10)<sup>3</sup> = −1000. Für f(x) = x<sup>3</sup> gilt also f(x) → −∞ für x → −∞.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="uebungen">
+      <h2>Übungen</h2>
+      <p>Nach drei richtigen Lösungen kommst du in die nächste Stufe. Gibt es mehr als zwei Stufen, kannst du sie auch selbst wählen. Für Kommazahlen tippst du ein Komma.</p>
+      <div class="karte">
+        <h3>Übung 1: Grad und Leitkoeffizient</h3>
+        <div id="leitterm"></div>
+      </div>
+      <div class="karte">
+        <h3>Übung 2: Randverhalten bestimmen</h3>
+        <div id="verhalten"></div>
+      </div>
+      <div class="karte">
+        <h3>Übung 3: Welcher Term passt zum Graphen?</h3>
+        <div id="graph"></div>
+      </div>
+      <div class="karte">
+        <h3>Übung 4: Gleiches Randverhalten finden</h3>
+        <div id="finden"></div>
+      </div>
+    </section>
+    <noscript>
+      <p>Bitte aktiviere JavaScript, damit Navigation und Übungen funktionieren.</p>
+      <p><a href="../../../impressum/index.html">Impressum</a> · <a href="../../../datenschutz/index.html">Datenschutz</a></p>
+    </noscript>
+  </main>
+</body>
+</html>
